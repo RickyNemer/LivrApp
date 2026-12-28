@@ -1,0 +1,2410 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Guia da Minha Estante — A Arte de Ler (Edição RPG)</title>
+
+    <!-- Metadados PWA / Android -->
+    <meta name="theme-color" content="#0f1117" id="meta-theme-color">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Minha Estante">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%230f1117'/%3E%3Crect x='14' y='14' width='164' height='164' rx='32' fill='none' stroke='%23f59e0b' stroke-width='6'/%3E%3Cpolygon points='96,38 148,76 128,138 64,138 44,76' fill='rgba(56,189,248,0.22)' stroke='%2338bdf8' stroke-width='6' stroke-linejoin='round'/%3E%3Ccircle cx='96' cy='96' r='16' fill='%23f59e0b'/%3E%3C/svg%3E">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           DESIGN TOKENS — MODO ESCURO (PADRÃO) & MODO CLARO
+           ========================================================= */
+        :root, [data-theme="dark"] {
+            --bg-page: #0f1117;
+            --bg-card: #181c25;
+            --bg-elevated: #202532;
+            --border-subtle: #262c3a;
+            --text-main: #e6edf3;
+            --text-muted: #94a3b8;
+            --accent-gold: #f59e0b;
+            --accent-gold-bg: rgba(245, 158, 11, 0.14);
+            --accent-cyan: #38bdf8;
+            --accent-cyan-bg: rgba(56, 189, 248, 0.14);
+            --accent-emerald: #10b981;
+            --accent-emerald-bg: rgba(16, 185, 129, 0.14);
+            --accent-rose: #f43f5e;
+            --accent-rose-bg: rgba(244, 63, 94, 0.14);
+            --accent-violet: #a78bfa;
+            --accent-violet-bg: rgba(167, 139, 250, 0.14);
+            --radar-grid: #2d3548;
+            --radar-fill: rgba(56, 189, 248, 0.24);
+            --radar-stroke: #38bdf8;
+            --radar-point: #f59e0b;
+            --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.35);
+        }
+
+        [data-theme="light"] {
+            --bg-page: #FAF7F2;
+            --bg-card: #FFFFFF;
+            --bg-elevated: #F3EFE7;
+            --border-subtle: #E5DDD0;
+            --text-main: #24201C;
+            --text-muted: #615950;
+            --accent-gold: #B47B2B;
+            --accent-gold-bg: rgba(180, 123, 43, 0.12);
+            --accent-cyan: #0284C7;
+            --accent-cyan-bg: rgba(2, 132, 199, 0.12);
+            --accent-emerald: #2F5D50;
+            --accent-emerald-bg: rgba(47, 93, 80, 0.12);
+            --accent-rose: #9F2B3B;
+            --accent-rose-bg: rgba(159, 43, 59, 0.12);
+            --accent-violet: #6D28D9;
+            --accent-violet-bg: rgba(109, 40, 217, 0.12);
+            --radar-grid: #D7CEC0;
+            --radar-fill: rgba(2, 132, 199, 0.20);
+            --radar-stroke: #0284C7;
+            --radar-point: #B47B2B;
+            --shadow-card: 0 2px 12px rgba(36, 32, 28, 0.06);
+        }
+
+        html {
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            padding-bottom: env(safe-area-inset-bottom);
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        .font-serif { font-family: 'Merriweather', Georgia, serif; }
+
+        /* Classes Semânticas adaptáveis ao Tema */
+        .t-page { background-color: var(--bg-page); }
+        .t-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-card);
+        }
+        .t-elevated {
+            background-color: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
+        }
+        .t-border { border-color: var(--border-subtle); }
+        .t-text { color: var(--text-main); }
+        .t-muted { color: var(--text-muted); }
+        .t-gold { color: var(--accent-gold); }
+        .t-gold-bg { background-color: var(--accent-gold-bg); color: var(--accent-gold); border-color: rgba(245, 158, 11, 0.3); }
+        .t-cyan { color: var(--accent-cyan); }
+        .t-cyan-bg { background-color: var(--accent-cyan-bg); color: var(--accent-cyan); border-color: rgba(56, 189, 248, 0.3); }
+        .t-emerald { color: var(--accent-emerald); }
+        .t-emerald-bg { background-color: var(--accent-emerald-bg); color: var(--accent-emerald); border-color: rgba(16, 185, 129, 0.3); }
+        .t-rose { color: var(--accent-rose); }
+        .t-rose-bg { background-color: var(--accent-rose-bg); color: var(--accent-rose); border-color: rgba(244, 63, 94, 0.3); }
+        .t-violet { color: var(--accent-violet); }
+        .t-violet-bg { background-color: var(--accent-violet-bg); color: var(--accent-violet); border-color: rgba(167, 139, 250, 0.3); }
+
+        .t-input {
+            background-color: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-main);
+        }
+        .t-input:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+        }
+        .t-input option {
+            background-color: var(--bg-card);
+            color: var(--text-main);
+        }
+
+        .lvl-border-1 { border-top: 3px solid var(--accent-emerald); }
+        .lvl-border-2 { border-top: 3px solid var(--accent-cyan); }
+        .lvl-border-3 { border-top: 3px solid var(--accent-gold); }
+        .lvl-border-4 { border-top: 3px solid var(--accent-rose); }
+
+        .fade-in { animation: fadeIn 0.22s ease-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes sheetUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .sheet-in { animation: sheetUp 0.22s ease-out forwards; }
+
+        input[type="range"] { accent-color: var(--accent-cyan); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-page); }
+        ::-webkit-scrollbar-thumb { background: var(--border-subtle); border-radius: 9999px; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Toast de Notificação (XP, Level Up, Ações) -->
+    <div id="toast-container" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:bottom-5 z-[80] flex flex-col gap-2 pointer-events-none sm:max-w-sm"></div>
+
+    <!-- Cabeçalho Superior (rola naturalmente no celular para liberar tela) -->
+    <header class="t-card border-x-0 border-t-0 border-b-0">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-3.5 pb-2.5">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+                <div>
+                    <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] sm:text-xs font-semibold uppercase tracking-wider">
+                        <span class="t-gold">⚔️ Edição RPG</span>
+                        <span class="t-muted">•</span>
+                        <span id="header-level-pill" class="t-cyan">Nível 1</span>
+                        <span class="t-muted">•</span>
+                        <span id="stat-unread" class="t-emerald">102 Não Lidos</span>
+                        <span class="t-muted">•</span>
+                        <span id="stat-read" class="t-muted">21 Lidos</span>
+                    </div>
+                    <h1 class="font-serif text-lg sm:text-2xl font-bold t-text tracking-tight mt-0.5">
+                        Guia da Minha Estante <span class="t-gold font-normal italic text-sm sm:text-xl">— A Arte de Ler</span>
+                    </h1>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="openAddBookModal()" class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-1.5 min-h-[38px]">
+                        <span>+</span><span>Livro</span>
+                    </button>
+                    <button onclick="openBackupModal()" class="px-3 py-2 rounded-xl t-elevated hover:opacity-90 t-text text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-1.5 min-h-[38px]">
+                        <span>💾</span><span>Save</span>
+                    </button>
+                    <button onclick="openPwaModal()" class="px-3 py-2 rounded-xl t-cyan-bg border hover:opacity-90 text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-1.5 min-h-[38px]">
+                        <span>📲</span><span>App Android</span>
+                    </button>
+                    <button id="theme-toggle-btn" onclick="toggleTheme()" title="Alternar Modo Escuro / Claro" class="px-3 py-2 rounded-xl t-elevated hover:opacity-90 t-text text-xs sm:text-sm font-semibold transition-all cursor-pointer min-h-[38px]">
+                        ☀️ Claro
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Barra de Abas Fixa no Topo (compacta no celular) -->
+    <div class="t-card border-x-0 border-t-0 sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2">
+            <nav class="flex t-elevated p-1 rounded-xl overflow-x-auto no-scrollbar gap-1" aria-label="Abas principais">
+                <button id="tab-btn-rpg" onclick="switchTab('rpg')" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer shrink-0">
+                    🛡️ Perfil RPG
+                </button>
+                <button id="tab-btn-decisor" onclick="switchTab('decisor')" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer shrink-0">
+                    🎲 Qual Livro?
+                </button>
+                <button id="tab-btn-catalogo" onclick="switchTab('catalogo')" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer shrink-0">
+                    📚 Catálogo
+                </button>
+                <button id="tab-btn-combos" onclick="switchTab('combos')" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer shrink-0">
+                    ⚖️ Combos
+                </button>
+                <button id="tab-btn-trilhas" onclick="switchTab('trilhas')" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer shrink-0">
+                    🗺️ Trilhas
+                </button>
+                <button id="tab-btn-lidos" onclick="switchTab('lidos')" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer shrink-0">
+                    ✅ Já Lidos
+                </button>
+                <button id="tab-btn-manual" onclick="switchTab('manual')" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer shrink-0">
+                    📖 Manual
+                </button>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-3.5 sm:px-6 py-5 sm:py-8">
+
+        <!-- ========================================================= -->
+        <!-- ABA 1: PERFIL RPG (GRÁFICO DE RADAR SVG + XP + CONQUISTAS) -->
+        <!-- ========================================================= -->
+        <section id="tab-rpg" class="fade-in space-y-5 sm:space-y-6">
+            <!-- Cartão Principal do Personagem -->
+            <div class="t-card rounded-2xl p-4 sm:p-7 space-y-5">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="rpg-level-badge" class="px-3 py-1 rounded-full text-xs font-bold t-gold-bg border">NÍVEL 1</span>
+                            <span id="rpg-rank-badge" class="px-3 py-1 rounded-full text-xs font-bold t-cyan-bg border">Classe Dinâmica</span>
+                        </div>
+                        <h2 id="rpg-class-title" class="font-serif text-2xl sm:text-3xl font-bold t-text pt-1">Explorador Literário</h2>
+                        <p id="rpg-class-desc" class="text-xs sm:text-sm t-muted">Sua classe evolui automaticamente conforme os 2 atributos mais fortes da sua leitura.</p>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2 sm:gap-3 text-center">
+                        <div class="t-elevated rounded-xl px-2.5 sm:px-3.5 py-2.5">
+                            <div id="rpg-total-xp" class="font-serif text-base sm:text-xl font-bold t-gold">0</div>
+                            <div class="text-[10px] sm:text-[11px] t-muted uppercase font-semibold">XP Total</div>
+                        </div>
+                        <div class="t-elevated rounded-xl px-2.5 sm:px-3.5 py-2.5">
+                            <div id="rpg-total-books" class="font-serif text-base sm:text-xl font-bold t-cyan">21</div>
+                            <div class="text-[10px] sm:text-[11px] t-muted uppercase font-semibold">Lidos</div>
+                        </div>
+                        <div class="t-elevated rounded-xl px-2.5 sm:px-3.5 py-2.5">
+                            <div id="rpg-total-pages" class="font-serif text-base sm:text-xl font-bold t-emerald">0</div>
+                            <div class="text-[10px] sm:text-[11px] t-muted uppercase font-semibold">Páginas</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Barra de XP -->
+                <div class="space-y-1.5">
+                    <div class="flex items-center justify-between text-xs font-semibold">
+                        <span class="t-muted">Progresso para o <strong id="rpg-next-level-label" class="t-text">Nível 2</strong></span>
+                        <span id="rpg-xp-bar-text" class="t-cyan">0 / 400 XP</span>
+                    </div>
+                    <div class="w-full h-3 rounded-full t-elevated overflow-hidden">
+                        <div id="rpg-xp-bar-fill" class="h-full rounded-full bg-gradient-to-r from-sky-400 to-amber-400 transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Bloco Expansível: Transparência da Fórmula de XP -->
+                <details class="t-elevated rounded-xl p-3.5 text-xs">
+                    <summary class="font-bold t-cyan cursor-pointer select-none flex items-center justify-between gap-2">
+                        <span>📐 Como funciona o cálculo de XP e Atributos? (Opção A)</span>
+                        <span class="text-[11px] t-muted font-normal shrink-0">Ver</span>
+                    </summary>
+                    <div class="mt-3 pt-3 border-t t-border space-y-2.5 t-muted leading-relaxed">
+                        <p>
+                            <strong class="t-text">Fórmula de XP:</strong>
+                            <code class="px-1.5 py-0.5 rounded t-card t-gold font-semibold">Páginas × 0,50 × Multiplicador do Nível</code>
+                        </p>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                            <div class="t-card rounded-lg p-2 text-center">
+                                <div class="font-bold t-emerald">N1 · Fluido</div>
+                                <div class="text-[11px]">1,0× (0,50/pág)</div>
+                            </div>
+                            <div class="t-card rounded-lg p-2 text-center">
+                                <div class="font-bold t-cyan">N2 · Imersão</div>
+                                <div class="text-[11px]">1,3× (0,65/pág)</div>
+                            </div>
+                            <div class="t-card rounded-lg p-2 text-center">
+                                <div class="font-bold t-gold">N3 · Doses</div>
+                                <div class="text-[11px]">1,4× (0,70/pág)</div>
+                            </div>
+                            <div class="t-card rounded-lg p-2 text-center">
+                                <div class="font-bold t-rose">N4 · Chefão</div>
+                                <div class="text-[11px]">2,2× (1,10/pág)</div>
+                            </div>
+                        </div>
+                        <p>
+                            <strong class="t-text">Pontos no Radar:</strong> escalam proporcionalmente ao XP do livro (20% do XP convertido em pontos de habilidade). Se o livro tiver atributo principal e secundário, a divisão é <strong class="t-text">70% Principal / 30% Secundário</strong>; se tiver apenas um, <strong class="t-text">100% Principal</strong>.
+                        </p>
+                        <p>
+                            <strong class="t-text">Prontidão RPG (Requisito no Atributo Principal):</strong> calcula quantos pontos são recomendados no atributo principal do livro com base no Nível e no porte — <strong class="t-emerald">N1 (0 pts · sempre liberado)</strong>, <strong class="t-gold">N3 (50–130 pts)</strong>, <strong class="t-cyan">N2 (100–220 pts)</strong> e <strong class="t-rose">N4 (220–360 pts)</strong>. O selo mostra se você está <strong class="t-emerald">🟢 Pronto (100%+)</strong>, em <strong class="t-gold">🟡 Desafio (70%–99%)</strong> ou se vale <strong class="t-rose">🔒 Upar Antes (&lt;70%)</strong>, sem nunca bloquear sua escolha.
+                        </p>
+                    </div>
+                </details>
+            </div>
+
+            <!-- Grid: Radar SVG + Detalhamento dos 5 Atributos Universais -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
+                <!-- Gráfico de Radar SVG Puro (Camada Única) -->
+                <div class="lg:col-span-6 t-card rounded-2xl p-4 sm:p-6 flex flex-col items-center justify-between">
+                    <div class="w-full flex items-center justify-between gap-2 mb-1">
+                        <div>
+                            <h3 class="font-serif text-lg font-bold t-text">Radar de Atributos</h3>
+                            <p class="text-xs t-muted">Pontuação acumulada pelos livros que você já leu</p>
+                        </div>
+                        <span class="text-[11px] font-bold px-2.5 py-1 rounded-full t-cyan-bg border shrink-0">5 Eixos</span>
+                    </div>
+
+                    <div id="rpg-radar-container" class="w-full max-w-[400px] flex items-center justify-center my-1"></div>
+
+                    <p class="text-[11px] t-muted text-center">
+                        Marque qualquer livro como lido no Catálogo para ver seu gráfico expandir na hora.
+                    </p>
+                </div>
+
+                <!-- Lista dos 5 Atributos + Botão rápido para upar -->
+                <div class="lg:col-span-6 t-card rounded-2xl p-4 sm:p-6 flex flex-col justify-between space-y-4">
+                    <div>
+                        <h3 class="font-serif text-lg font-bold t-text">Atributos Universais</h3>
+                        <p class="text-xs t-muted mt-0.5">Toque em "Upar →" para ver os melhores livros da sua estante naquele eixo.</p>
+                    </div>
+                    <div id="rpg-attributes-list" class="space-y-3 flex-1"></div>
+                </div>
+            </div>
+
+            <!-- Conquistas / Medalhas -->
+            <div class="t-card rounded-2xl p-4 sm:p-6 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <h3 class="font-serif text-lg font-bold t-text">🏆 Conquistas & Medalhas</h3>
+                        <p class="text-xs t-muted">Desbloqueadas automaticamente conforme você lê os livros e fecha trilhas.</p>
+                    </div>
+                    <span id="rpg-achievements-count" class="text-xs font-bold px-3 py-1 rounded-full t-gold-bg border self-start sm:self-auto">0 / 8 Desbloqueadas</span>
+                </div>
+                <div id="rpg-achievements-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- ABA 2: QUAL LIVRO PEGAR? (DECISOR RÁPIDO + ATRIBUTO RPG)  -->
+        <!-- ========================================================= -->
+        <section id="tab-decisor" class="hidden fade-in space-y-6">
+            <div class="t-card rounded-2xl p-4 sm:p-7 space-y-6">
+                <div>
+                    <h2 class="font-serif text-xl sm:text-2xl font-bold t-text">Decisor Rápido de Leitura</h2>
+                    <p class="text-sm t-muted mt-1">Alinhe o ritmo do livro à sua energia de hoje — ou escolha um atributo do RPG que você quer upar agora.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6">
+                    <!-- 1. Energia -->
+                    <div class="space-y-2.5">
+                        <label class="block text-xs font-bold uppercase tracking-wider t-muted">1. Nível de energia agora</label>
+                        <div class="grid grid-cols-1 gap-2">
+                            <button type="button" data-value="cansado" class="decisor-energy-btn text-left px-3.5 py-2.5 rounded-xl border text-sm font-medium transition-all cursor-pointer min-h-[42px]">🌙 Cansado / Quero leveza</button>
+                            <button type="button" data-value="normal" class="decisor-energy-btn text-left px-3.5 py-2.5 rounded-xl border text-sm font-medium transition-all cursor-pointer min-h-[42px]">☀️ Normal / Foco equilibrado</button>
+                            <button type="button" data-value="descansado" class="decisor-energy-btn text-left px-3.5 py-2.5 rounded-xl border text-sm font-medium transition-all cursor-pointer min-h-[42px]">🔋 Descansado / Quero desafio</button>
+                            <button type="button" data-value="rapido" class="decisor-energy-btn text-left px-3.5 py-2.5 rounded-xl border text-sm font-medium transition-all cursor-pointer min-h-[42px]">⏱️ Só tenho 10–15 min (Dose diária)</button>
+                        </div>
+                    </div>
+
+                    <!-- 2. Clima / Vibe -->
+                    <div class="space-y-2.5">
+                        <label class="block text-xs font-bold uppercase tracking-wider t-muted">2. Clima / Vibe</label>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" data-value="qualquer" class="decisor-vibe-btn px-3 py-2 rounded-xl border text-xs sm:text-sm font-medium transition-all cursor-pointer">Qualquer</button>
+                            <button type="button" data-value="aventura" class="decisor-vibe-btn px-3 py-2 rounded-xl border text-xs sm:text-sm font-medium transition-all cursor-pointer">🧭 Aventura</button>
+                            <button type="button" data-value="fantasia_scifi" class="decisor-vibe-btn px-3 py-2 rounded-xl border text-xs sm:text-sm font-medium transition-all cursor-pointer">🌌 Fantasia & Sci-Fi</button>
+                            <button type="button" data-value="misterio" class="decisor-vibe-btn px-3 py-2 rounded-xl border text-xs sm:text-sm font-medium transition-all cursor-pointer">🔍 Mistério</button>
+                            <button type="button" data-value="drama" class="decisor-vibe-btn px-3 py-2 rounded-xl border text-xs sm:text-sm font-medium transition-all cursor-pointer">🎭 Drama</button>
+                            <button type="button" data-value="humor" class="decisor-vibe-btn px-3 py-2 rounded-xl border text-xs sm:text-sm font-medium transition-all cursor-pointer">😄 Humor</button>
+                            <button type="button" data-value="filosofia" class="decisor-vibe-btn px-3 py-2 rounded-xl border text-xs sm:text-sm font-medium transition-all cursor-pointer">💡 Ideias</button>
+                        </div>
+                    </div>
+
+                    <!-- 3. Tamanho + Atributo RPG + Sortear -->
+                    <div class="space-y-4 flex flex-col justify-between">
+                        <div class="space-y-2">
+                            <label class="block text-xs font-bold uppercase tracking-wider t-muted">3. Porte desejado</label>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button type="button" data-value="qualquer" class="decisor-size-btn px-2.5 py-2 rounded-xl border text-xs font-medium transition-all cursor-pointer min-h-[38px]">Qualquer</button>
+                                <button type="button" data-value="curto" class="decisor-size-btn px-2.5 py-2 rounded-xl border text-xs font-medium transition-all cursor-pointer min-h-[38px]">Curto (≤200p)</button>
+                                <button type="button" data-value="medio" class="decisor-size-btn px-2.5 py-2 rounded-xl border text-xs font-medium transition-all cursor-pointer min-h-[38px]">Médio (201–450p)</button>
+                                <button type="button" data-value="calhamaco" class="decisor-size-btn px-2.5 py-2 rounded-xl border text-xs font-medium transition-all cursor-pointer min-h-[38px]">Calhamaço (450p+)</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="decisor-attr-select" class="block text-xs font-bold uppercase tracking-wider t-gold mb-1.5">4. Atributo RPG para upar (opcional)</label>
+                            <select id="decisor-attr-select" onchange="onDecisorAttrChange()" class="w-full px-3 py-2.5 rounded-xl t-input text-xs sm:text-sm">
+                                <option value="qualquer">Qualquer atributo</option>
+                                <option value="imaginacao">⚔️ Imaginação & Épico</option>
+                                <option value="profundidade">🕯️ Profundidade</option>
+                                <option value="estrategia">♟️ Estratégia</option>
+                                <option value="sagacidade">🔍 Sagacidade</option>
+                                <option value="saber">🌍 Saber & Mundo Real</option>
+                            </select>
+                        </div>
+
+                        <button type="button" onclick="shuffleDecisorResults()" class="w-full py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer">
+                            <span>🎲</span><span>Sortear outras 3 opções</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <h3 class="font-serif text-lg sm:text-xl font-bold t-text">3 recomendações ideais para agora</h3>
+                        <p id="decisor-subtitle" class="text-sm t-muted"></p>
+                    </div>
+                    <span id="decisor-match-count" class="text-xs font-semibold px-3 py-1 rounded-full t-elevated t-muted self-start sm:self-auto"></span>
+                </div>
+                <div id="decisor-results" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- ABA 3: CATÁLOGO (NÃO LIDOS + FILTROS + ORDENAR POR)       -->
+        <!-- ========================================================= -->
+        <section id="tab-catalogo" class="hidden fade-in space-y-5">
+            <div class="t-card rounded-2xl p-4 sm:p-5 space-y-4">
+                <div class="flex flex-col md:flex-row gap-3">
+                    <div class="relative flex-1">
+                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 t-muted">🔍</span>
+                        <input id="catalog-search" type="text" placeholder="Buscar por título, autor, resumo ou coleção..."
+                            class="w-full pl-10 pr-4 py-2.5 rounded-xl t-input text-sm">
+                    </div>
+                    <button id="filter-priority-btn" onclick="togglePriorityFilter()" class="px-3.5 py-2.5 rounded-xl t-elevated text-xs sm:text-sm font-semibold t-text hover:opacity-90 transition-all cursor-pointer whitespace-nowrap">
+                        ⭐ Prioridade Agora
+                    </button>
+                </div>
+
+                <!-- Botões rápidos de Nível de Ritmo -->
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-[11px] font-bold uppercase tracking-wider t-muted mr-1">Ritmo:</span>
+                    <button type="button" data-level="all" onclick="setLevelFilter('all')" class="level-filter-btn px-2.5 py-1.5 rounded-lg t-elevated text-xs font-semibold t-text cursor-pointer">Todos</button>
+                    <button type="button" data-level="1" onclick="setLevelFilter(1)" class="level-filter-btn px-2.5 py-1.5 rounded-lg t-emerald-bg border text-xs font-semibold cursor-pointer">N1 · Fluido</button>
+                    <button type="button" data-level="2" onclick="setLevelFilter(2)" class="level-filter-btn px-2.5 py-1.5 rounded-lg t-cyan-bg border text-xs font-semibold cursor-pointer">N2 · Imersão</button>
+                    <button type="button" data-level="3" onclick="setLevelFilter(3)" class="level-filter-btn px-2.5 py-1.5 rounded-lg t-gold-bg border text-xs font-semibold cursor-pointer">N3 · Doses</button>
+                    <button type="button" data-level="4" onclick="setLevelFilter(4)" class="level-filter-btn px-2.5 py-1.5 rounded-lg t-rose-bg border text-xs font-semibold cursor-pointer">N4 · Chefão</button>
+                </div>
+
+                <!-- Filtros Refinados: Prontidão, Atributo RPG, Vibe, Porte, Autor/Coleção -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 pt-2 border-t t-border">
+                    <div>
+                        <label for="filter-readiness" class="block text-[11px] font-bold uppercase tracking-wider t-emerald mb-1">Prontidão RPG</label>
+                        <select id="filter-readiness" onchange="onSelectFilterChange()" class="w-full px-3 py-2.5 rounded-xl t-input text-xs sm:text-sm">
+                            <option value="all">Todas as prontidões</option>
+                            <option value="ready">🟢 Pronto para Ler</option>
+                            <option value="challenge">🟡 Desafio (70%–99%)</option>
+                            <option value="locked">🔒 Upar Antes (&lt;70%)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="filter-attr" class="block text-[11px] font-bold uppercase tracking-wider t-gold mb-1">Atributo RPG</label>
+                        <select id="filter-attr" onchange="onSelectFilterChange()" class="w-full px-3 py-2.5 rounded-xl t-input text-xs sm:text-sm">
+                            <option value="all">Todos os atributos</option>
+                            <option value="imaginacao">⚔️ Imaginação & Épico</option>
+                            <option value="profundidade">🕯️ Profundidade</option>
+                            <option value="estrategia">♟️ Estratégia</option>
+                            <option value="sagacidade">🔍 Sagacidade</option>
+                            <option value="saber">🌍 Saber & Mundo Real</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="filter-vibe" class="block text-[11px] font-bold uppercase tracking-wider t-muted mb-1">Vibe / Gênero</label>
+                        <select id="filter-vibe" onchange="onSelectFilterChange()" class="w-full px-3 py-2.5 rounded-xl t-input text-xs sm:text-sm">
+                            <option value="all">Todas as vibes</option>
+                            <option value="Aventura">Aventura</option>
+                            <option value="Fantasia">Fantasia</option>
+                            <option value="Ficção Científica">Ficção Científica</option>
+                            <option value="Drama Histórico">Drama Histórico</option>
+                            <option value="Mistério & Suspense">Mistério & Suspense</option>
+                            <option value="Humor & Sátira">Humor & Sátira</option>
+                            <option value="Filosofia & Ideias">Filosofia & Ideias</option>
+                            <option value="Clássico & Poesia">Clássico & Poesia</option>
+                            <option value="Contos & Teatro">Contos & Teatro</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="filter-size" class="block text-[11px] font-bold uppercase tracking-wider t-muted mb-1">Porte</label>
+                        <select id="filter-size" onchange="onSelectFilterChange()" class="w-full px-3 py-2.5 rounded-xl t-input text-xs sm:text-sm">
+                            <option value="all">Todos os tamanhos</option>
+                            <option value="curto">Curto (≤ 200 pág.)</option>
+                            <option value="medio">Médio (201–450 pág.)</option>
+                            <option value="calhamaco">Calhamaço (&gt; 450 pág.)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="filter-author" class="block text-[11px] font-bold uppercase tracking-wider t-muted mb-1">Autor / Coleção</label>
+                        <select id="filter-author" onchange="onSelectFilterChange()" class="w-full px-3 py-2.5 rounded-xl t-input text-xs sm:text-sm">
+                            <option value="all">Todos</option>
+                            <option value="Clube de Literatura Clássica">Clube de Literatura Clássica</option>
+                            <option value="Júlio Verne">Júlio Verne</option>
+                            <option value="Tolkien">Tolkien</option>
+                            <option value="Duna">Duna</option>
+                            <option value="Dostoiévski">Dostoiévski</option>
+                            <option value="Shakespeare">Shakespeare</option>
+                            <option value="Verissimo">Verissimo</option>
+                            <option value="Taleb">Taleb</option>
+                            <option value="Dickens">Dickens</option>
+                            <option value="Victor Hugo">Victor Hugo</option>
+                            <option value="Camus">Camus</option>
+                            <option value="Hermann Hesse">Hermann Hesse</option>
+                            <option value="Orwell">Orwell</option>
+                            <option value="Dante">Dante</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Barra de Contagem + Ordenar Por -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-1">
+                <div class="flex items-center justify-between sm:justify-start gap-3">
+                    <span id="catalog-count" class="text-xs sm:text-sm font-semibold t-muted">Mostrando 0 livros</span>
+                    <button onclick="resetCatalogFilters()" class="text-xs font-semibold t-rose hover:underline cursor-pointer">↺ Limpar filtros</button>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <label for="catalog-sort" class="text-xs font-bold uppercase tracking-wider t-muted whitespace-nowrap">Ordenar:</label>
+                    <select id="catalog-sort" onchange="onSortChange()" class="flex-1 sm:flex-none px-3 py-2 rounded-xl t-input text-xs sm:text-sm font-medium">
+                        <option value="default">Prioridade e Fluidez</option>
+                        <option value="readiness_asc">Prontidão RPG (Prontos primeiro)</option>
+                        <option value="req_asc">Menor requisito → Maior requisito</option>
+                        <option value="req_desc">Maior requisito → Menor requisito</option>
+                        <option value="xp_desc">Mais XP (+ Recompensa)</option>
+                        <option value="pages_asc">Menos páginas → Mais páginas</option>
+                        <option value="pages_desc">Mais páginas → Menos páginas</option>
+                        <option value="level_asc">Menor atrito (Nível 1 → 4)</option>
+                        <option value="level_desc">Maior atrito (Nível 4 → 1)</option>
+                        <option value="title_asc">Título (A → Z)</option>
+                        <option value="author_asc">Autor (A → Z)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- ABA 4: COMBOS SIMULTÂNEOS                                 -->
+        <!-- ========================================================= -->
+        <section id="tab-combos" class="hidden fade-in space-y-6">
+            <div class="t-card rounded-2xl p-4 sm:p-7 space-y-5">
+                <div>
+                    <span class="inline-block text-xs font-bold uppercase tracking-wider t-emerald-bg border px-2.5 py-1 rounded-full mb-2">Regra do Contraste</span>
+                    <h2 class="font-serif text-xl sm:text-2xl font-bold t-text">Gerador de Combos Simultâneos</h2>
+                    <p class="text-sm t-muted mt-1">Combine dois livros que usam músculos cerebrais diferentes para manter a leitura sempre estimulante.</p>
+                </div>
+
+                <div class="relative">
+                    <label for="combo-search-input" class="block text-xs font-bold uppercase tracking-wider t-muted mb-1.5">Escolha seu Livro Principal (Não Lido)</label>
+                    <div class="relative">
+                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 t-muted">📖</span>
+                        <input id="combo-search-input" type="text" placeholder="Digite o nome de um livro (ex: Duna, O Hobbit, Crime e Castigo)..."
+                            oninput="renderComboDropdown()" onfocus="renderComboDropdown()"
+                            class="w-full pl-10 pr-4 py-3 rounded-xl t-input text-sm">
+                    </div>
+                    <div id="combo-dropdown" class="hidden absolute left-0 right-0 mt-1 t-card rounded-xl shadow-2xl max-h-60 overflow-y-auto z-20"></div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-semibold t-muted">Atalhos:</span>
+                    <button onclick="selectComboMainByTitle('Um Conto de Duas Cidades')" class="px-3 py-1.5 rounded-lg t-elevated hover:opacity-80 text-xs font-semibold t-text cursor-pointer">Um Conto de Duas Cidades</button>
+                    <button onclick="selectComboMainByTitle('O Hobbit')" class="px-3 py-1.5 rounded-lg t-elevated hover:opacity-80 text-xs font-semibold t-text cursor-pointer">O Hobbit</button>
+                    <button onclick="selectComboMainByTitle('Duna')" class="px-3 py-1.5 rounded-lg t-elevated hover:opacity-80 text-xs font-semibold t-text cursor-pointer">Duna</button>
+                    <button onclick="selectComboMainByTitle('Crime e Castigo')" class="px-3 py-1.5 rounded-lg t-elevated hover:opacity-80 text-xs font-semibold t-text cursor-pointer">Crime e Castigo</button>
+                    <button onclick="selectComboMainByTitle('Antifrágil')" class="px-3 py-1.5 rounded-lg t-elevated hover:opacity-80 text-xs font-semibold t-text cursor-pointer">Antifrágil</button>
+                </div>
+            </div>
+
+            <div id="combo-result-area" class="space-y-5"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                <div class="t-rose-bg border rounded-2xl p-5 space-y-2">
+                    <h3 class="font-serif text-base font-bold t-rose">🚫 O que evitar misturar</h3>
+                    <ul class="text-xs sm:text-sm t-text/90 space-y-1.5 list-disc pl-4">
+                        <li>Dois calhamaços de ficção ao mesmo tempo (ex: <em>Duna</em> + <em>Senhor dos Anéis</em>).</li>
+                        <li>Dois livros do mesmo autor ou temática parecida.</li>
+                        <li>Dois livros Nível 4 (Chefões Finais) simultaneamente.</li>
+                    </ul>
+                </div>
+
+                <div class="lg:col-span-2 t-card rounded-2xl p-5 space-y-3">
+                    <h3 class="font-serif text-base font-bold t-text">✨ 4 Combos Prontos Recomendados</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button onclick="selectComboMainByTitle('Um Conto de Duas Cidades')" class="text-left p-3.5 rounded-xl t-elevated hover:border-amber-500/60 transition-all cursor-pointer">
+                            <div class="text-[11px] font-bold t-emerald uppercase">Drama Histórico + Estoicismo</div>
+                            <div class="font-serif text-sm font-bold t-text mt-0.5">Um Conto de Duas Cidades + A Arte de Viver</div>
+                        </button>
+                        <button onclick="selectComboMainByTitle('O Hobbit')" class="text-left p-3.5 rounded-xl t-elevated hover:border-amber-500/60 transition-all cursor-pointer">
+                            <div class="text-[11px] font-bold t-cyan uppercase">Aventura Leve + Ideias Densas</div>
+                            <div class="font-serif text-sm font-bold t-text mt-0.5">O Hobbit + Antifrágil</div>
+                        </button>
+                        <button onclick="selectComboMainByTitle('Duna')" class="text-left p-3.5 rounded-xl t-elevated hover:border-amber-500/60 transition-all cursor-pointer">
+                            <div class="text-[11px] font-bold t-gold uppercase">Sci-Fi Político + Estratégia Curta</div>
+                            <div class="font-serif text-sm font-bold t-text mt-0.5">Duna + O Príncipe</div>
+                        </button>
+                        <button onclick="selectComboMainByTitle('Crime e Castigo')" class="text-left p-3.5 rounded-xl t-elevated hover:border-amber-500/60 transition-all cursor-pointer">
+                            <div class="text-[11px] font-bold t-rose uppercase">Tensão Psicológica + Respiro Leve</div>
+                            <div class="font-serif text-sm font-bold t-text mt-0.5">Crime e Castigo + Tom Sawyer</div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- ABA 5: MAPA DE TRILHAS                                    -->
+        <!-- ========================================================= -->
+        <section id="tab-trilhas" class="hidden fade-in space-y-6">
+            <div class="t-card rounded-2xl p-4 sm:p-7 space-y-4">
+                <div>
+                    <span class="inline-block text-xs font-bold uppercase tracking-wider t-cyan-bg border px-2.5 py-1 rounded-full mb-2">Árvore de Progressão</span>
+                    <h2 class="font-serif text-xl sm:text-2xl font-bold t-text">Mapa de Trilhas da Estante</h2>
+                    <p class="text-sm t-muted mt-1">Livros marcados como lidos aparecem destacados com ✓. Toque em qualquer obra para ver detalhes, XP e prazo.</p>
+                </div>
+                <div id="trails-selector" class="flex flex-wrap gap-2"></div>
+            </div>
+            <div id="trail-viewer" class="space-y-5"></div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- ABA 6: JÁ LIDOS                                           -->
+        <!-- ========================================================= -->
+        <section id="tab-lidos" class="hidden fade-in space-y-6">
+            <div class="t-card rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="space-y-1.5 max-w-3xl">
+                    <span class="inline-block text-xs font-bold uppercase tracking-wider t-emerald-bg border px-2.5 py-1 rounded-full">Conquistas Literárias</span>
+                    <h2 class="font-serif text-xl sm:text-2xl font-bold t-text">Estante de Livros Já Lidos</h2>
+                    <p class="text-sm t-muted">Todos os livros abaixo já estão alimentando seu Gráfico de Radar e seu XP no Perfil RPG.</p>
+                </div>
+                <div class="t-elevated rounded-xl p-4 text-center min-w-[140px]">
+                    <div id="read-total-badge" class="font-serif text-3xl font-bold t-emerald">21</div>
+                    <div class="text-xs font-semibold t-muted uppercase">Concluídos</div>
+                </div>
+            </div>
+            <div id="read-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- ABA 7: MANUAL & DIAGNÓSTICO "TRAVOU NA LEITURA?"          -->
+        <!-- ========================================================= -->
+        <section id="tab-manual" class="hidden fade-in space-y-8">
+            <div class="t-card rounded-2xl p-4 sm:p-7 space-y-5">
+                <div>
+                    <span class="inline-block text-xs font-bold uppercase tracking-wider t-rose-bg border px-2.5 py-1 rounded-full mb-2">Pronto-Socorro Literário</span>
+                    <h2 class="font-serif text-xl sm:text-2xl font-bold t-text">Diagnóstico: Travou na Leitura?</h2>
+                    <p class="text-sm t-muted mt-1">Escolha o sintoma que você está sentindo para receber um plano de ação imediato sem culpa.</p>
+                </div>
+                <div id="diagnostic-buttons" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+                <div id="diagnostic-panel" class="hidden t-elevated rounded-2xl p-5 sm:p-6 space-y-4 fade-in"></div>
+            </div>
+
+            <!-- 4 Níveis -->
+            <div class="space-y-4">
+                <h3 class="font-serif text-xl font-bold t-text px-1">1. Os 4 Níveis de Ritmo</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="t-card lvl-border-1 rounded-2xl p-5">
+                        <span class="inline-block px-2.5 py-0.5 rounded-full t-emerald-bg border text-xs font-bold mb-2">NÍVEL 1 — BAIXO ATRITO</span>
+                        <h4 class="font-serif text-base font-bold t-text">Fluido e Ágil</h4>
+                        <p class="text-sm t-muted mt-1">Capítulos curtos e linguagem direta. Ideais para mente cansada, manter o hábito ou curar ressaca literária.</p>
+                    </div>
+                    <div class="t-card lvl-border-2 rounded-2xl p-5">
+                        <span class="inline-block px-2.5 py-0.5 rounded-full t-cyan-bg border text-xs font-bold mb-2">NÍVEL 2 — IMERSÃO</span>
+                        <h4 class="font-serif text-base font-bold t-text">Calma Antes da Tempestade</h4>
+                        <p class="text-sm t-muted mt-1">Pedem 40–80 páginas de aquecimento para apresentar o mundo. Depois que engrenam, tornam-se inesquecíveis.</p>
+                    </div>
+                    <div class="t-card lvl-border-3 rounded-2xl p-5">
+                        <span class="inline-block px-2.5 py-0.5 rounded-full t-gold-bg border text-xs font-bold mb-2">NÍVEL 3 — DOSES DIÁRIAS</span>
+                        <h4 class="font-serif text-base font-bold t-text">10 a 15 Minutos por Dia</h4>
+                        <p class="text-sm t-muted mt-1">Episódicos, filosofia, poesia épica e contos. Ficam cansativos se maratonados, mas brilham em doses diárias.</p>
+                    </div>
+                    <div class="t-card lvl-border-4 rounded-2xl p-5">
+                        <span class="inline-block px-2.5 py-0.5 rounded-full t-rose-bg border text-xs font-bold mb-2">NÍVEL 4 — CHEFÕES FINAIS</span>
+                        <h4 class="font-serif text-base font-bold t-text">Monumentais e Exigentes</h4>
+                        <p class="text-sm t-muted mt-1">Obras-primas com digressões longas, linguagem arcaica ou bagagem prévia. Deixe para quando o músculo estiver firme.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 Princípios -->
+            <div class="space-y-4">
+                <h3 class="font-serif text-xl font-bold t-text px-1">2. Os 4 Princípios da Arte de Ler</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="t-card rounded-2xl p-5">
+                        <div class="text-2xl mb-2">🎛️</div>
+                        <h4 class="font-bold t-text text-sm">Regra das 30–50 Páginas</h4>
+                        <p class="text-xs t-muted mt-1.5 leading-relaxed">Dê até 50 páginas para o seu ouvido literário se calibrar ao vocabulário e ritmo do autor.</p>
+                    </div>
+                    <div class="t-card rounded-2xl p-5">
+                        <div class="text-2xl mb-2">🅿️</div>
+                        <h4 class="font-bold t-text text-sm">Estacionar Sem Culpa</h4>
+                        <p class="text-xs t-muted mt-1.5 leading-relaxed">Passou das 50 páginas e virou obrigação? Estacione. Forçar o livro errado é o que quebra o hábito.</p>
+                    </div>
+                    <div class="t-card rounded-2xl p-5">
+                        <div class="text-2xl mb-2">🔋</div>
+                        <h4 class="font-bold t-text text-sm">Alinhar ao Cansaço</h4>
+                        <p class="text-xs t-muted mt-1.5 leading-relaxed">Nunca leia filosofia ou russos densos exausto à noite. Guarde o Nível 1 para o fim do dia.</p>
+                    </div>
+                    <div class="t-card rounded-2xl p-5">
+                        <div class="text-2xl mb-2">🧱</div>
+                        <h4 class="font-bold t-text text-sm">Técnica do Piso Mínimo</h4>
+                        <p class="text-xs t-muted mt-1.5 leading-relaxed">Combine 5–10 páginas por dia. Vencida a inércia de abrir o livro, você quase sempre lê mais.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="t-card border-x-0 border-b-0 py-5 mt-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center text-xs t-muted">
+            Guia da Minha Estante — Edição RPG & PWA Android • 100% Offline • Sem Nuvem
+        </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 1: DETALHES DO LIVRO (BOTTOM SHEET NO CELULAR)      -->
+    <!-- ========================================================= -->
+    <div id="book-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-black/75 backdrop-blur-xs" onclick="closeModalOnBackdrop(event, 'book-modal')">
+        <div class="t-card rounded-t-3xl sm:rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl sheet-in p-5 sm:p-7 relative">
+            <div class="w-10 h-1 rounded-full bg-slate-500/40 mx-auto mb-3 sm:hidden"></div>
+            <button onclick="closeModal('book-modal')" aria-label="Fechar" class="absolute top-4 right-4 w-9 h-9 rounded-full t-elevated hover:opacity-80 flex items-center justify-center t-muted hover:t-text font-bold text-lg cursor-pointer">×</button>
+            <div id="book-modal-content"></div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 2: ADICIONAR NOVO LIVRO (COM ATRIBUTOS RPG)         -->
+    <!-- ========================================================= -->
+    <div id="add-book-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-black/75 backdrop-blur-xs" onclick="closeModalOnBackdrop(event, 'add-book-modal')">
+        <div class="t-card rounded-t-3xl sm:rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl sheet-in p-5 sm:p-6 relative">
+            <div class="w-10 h-1 rounded-full bg-slate-500/40 mx-auto mb-3 sm:hidden"></div>
+            <button onclick="closeModal('add-book-modal')" aria-label="Fechar" class="absolute top-4 right-4 w-9 h-9 rounded-full t-elevated hover:opacity-80 flex items-center justify-center t-muted hover:t-text font-bold text-lg cursor-pointer">×</button>
+            <h3 class="font-serif text-xl font-bold t-text mb-1">Adicionar Novo Livro</h3>
+            <p class="text-xs t-muted mb-4">Escolha os atributos universais para que o livro some pontos corretamente no seu Radar RPG.</p>
+
+            <form id="add-book-form" onsubmit="handleAddBook(event)" class="space-y-3.5 text-sm">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold t-muted mb-1">Status</label>
+                        <select id="new-status" class="w-full px-3 py-2.5 rounded-xl t-input">
+                            <option value="unread">Não Lido (Catálogo)</option>
+                            <option value="read">Já Lido (+XP imediato)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold t-muted mb-1">Páginas (aprox.)</label>
+                        <input id="new-pages" type="number" min="10" max="5000" value="250" required class="w-full px-3 py-2.5 rounded-xl t-input">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold t-muted mb-1">Título *</label>
+                    <input id="new-title" type="text" required placeholder="Ex: Sapiens, O Conde de Monte Cristo..." class="w-full px-3 py-2.5 rounded-xl t-input">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold t-muted mb-1">Autor *</label>
+                        <input id="new-author" type="text" required placeholder="Ex: Yuval Noah Harari" class="w-full px-3 py-2.5 rounded-xl t-input">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold t-muted mb-1">Coleção / Editora</label>
+                        <input id="new-collection" type="text" placeholder="Ex: Acervo Pessoal" class="w-full px-3 py-2.5 rounded-xl t-input">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold t-gold mb-1">Atributo Principal *</label>
+                        <select id="new-attr1" class="w-full px-3 py-2.5 rounded-xl t-input">
+                            <option value="imaginacao">⚔️ Imaginação & Épico</option>
+                            <option value="profundidade">🕯️ Profundidade</option>
+                            <option value="estrategia">♟️ Estratégia</option>
+                            <option value="sagacidade">🔍 Sagacidade</option>
+                            <option value="saber">🌍 Saber & Mundo Real</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold t-cyan mb-1">Atributo Secundário</label>
+                        <select id="new-attr2" class="w-full px-3 py-2.5 rounded-xl t-input">
+                            <option value="">Nenhum (100% Principal)</option>
+                            <option value="imaginacao">⚔️ Imaginação & Épico</option>
+                            <option value="profundidade">🕯️ Profundidade</option>
+                            <option value="estrategia">♟️ Estratégia</option>
+                            <option value="sagacidade">🔍 Sagacidade</option>
+                            <option value="saber">🌍 Saber & Mundo Real</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold t-muted mb-1">Vibe / Gênero</label>
+                        <select id="new-vibe" class="w-full px-3 py-2.5 rounded-xl t-input">
+                            <option value="Aventura">Aventura</option>
+                            <option value="Fantasia">Fantasia</option>
+                            <option value="Ficção Científica">Ficção Científica</option>
+                            <option value="Drama Histórico">Drama Histórico</option>
+                            <option value="Mistério & Suspense">Mistério & Suspense</option>
+                            <option value="Humor & Sátira">Humor & Sátira</option>
+                            <option value="Filosofia & Ideias">Filosofia & Ideias</option>
+                            <option value="Clássico & Poesia">Clássico & Poesia</option>
+                            <option value="Contos & Teatro">Contos & Teatro</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold t-muted mb-1">Nível de Ritmo (1–4)</label>
+                        <select id="new-level" class="w-full px-3 py-2.5 rounded-xl t-input">
+                            <option value="1">Nível 1 (Baixo Atrito)</option>
+                            <option value="2">Nível 2 (Imersão)</option>
+                            <option value="3">Nível 3 (Doses Diárias)</option>
+                            <option value="4">Nível 4 (Chefão Final)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold t-muted mb-1">Resumo sem spoilers *</label>
+                    <textarea id="new-summary" rows="2" required placeholder="Resumo direto de 1 linha..." class="w-full px-3 py-2.5 rounded-xl t-input"></textarea>
+                </div>
+
+                <label class="flex items-center gap-2 cursor-pointer select-none">
+                    <input id="new-priority" type="checkbox" class="rounded accent-amber-500 w-4 h-4">
+                    <span class="text-xs font-semibold t-text">⭐ Marcar como Prioridade Agora</span>
+                </label>
+
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('add-book-modal')" class="px-4 py-2.5 rounded-xl t-elevated t-muted font-semibold cursor-pointer">Cancelar</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold cursor-pointer">Salvar Livro</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 3: SAVE GAME / BACKUP LOCAL (.JSON)                 -->
+    <!-- ========================================================= -->
+    <div id="backup-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-black/75 backdrop-blur-xs" onclick="closeModalOnBackdrop(event, 'backup-modal')">
+        <div class="t-card rounded-t-3xl sm:rounded-2xl max-w-md w-full shadow-2xl sheet-in p-5 sm:p-6 relative space-y-4">
+            <div class="w-10 h-1 rounded-full bg-slate-500/40 mx-auto mb-1 sm:hidden"></div>
+            <button onclick="closeModal('backup-modal')" aria-label="Fechar" class="absolute top-4 right-4 w-9 h-9 rounded-full t-elevated hover:opacity-80 flex items-center justify-center t-muted hover:t-text font-bold text-lg cursor-pointer">×</button>
+            <div>
+                <h3 class="font-serif text-xl font-bold t-text">💾 Save Game / Backup (.json)</h3>
+                <p class="text-xs t-muted mt-1 leading-relaxed">
+                    Salve todo o seu progresso RPG (livros marcados como lidos, livros adicionados e tema) em um arquivo local no seu aparelho, 100% offline.
+                </p>
+            </div>
+            <div class="space-y-2.5">
+                <button onclick="exportBackupJSON()" class="w-full py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-bold transition-all flex items-center justify-center gap-2 cursor-pointer">
+                    <span>⬇️</span><span>Exportar Save Game (.json)</span>
+                </button>
+                <label class="w-full py-3 px-4 rounded-xl t-elevated hover:opacity-90 t-text text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer">
+                    <span>⬆️</span><span>Importar Save Game (.json)</span>
+                    <input type="file" id="import-json-input" accept=".json" onchange="importBackupJSON(event)" class="hidden">
+                </label>
+            </div>
+            <div class="pt-3 border-t t-border">
+                <div id="reset-confirm-box" class="hidden mb-2 p-3 rounded-xl t-rose-bg border text-xs space-y-2">
+                    <p class="font-semibold">Restaurar o progresso inicial (21 livros lidos originais e remover livros extras)?</p>
+                    <div class="flex gap-2">
+                        <button onclick="confirmRestoreDefaults()" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white font-semibold cursor-pointer">Sim, restaurar</button>
+                        <button onclick="document.getElementById('reset-confirm-box').classList.add('hidden')" class="px-3 py-1.5 rounded-lg t-elevated t-text font-semibold cursor-pointer">Cancelar</button>
+                    </div>
+                </div>
+                <button onclick="document.getElementById('reset-confirm-box').classList.remove('hidden')" class="text-xs font-semibold t-muted hover:t-rose transition-colors cursor-pointer">
+                    ↺ Restaurar progresso padrão original
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 4: INSTALAR COMO APP ANDROID (PWA KIT)              -->
+    <!-- ========================================================= -->
+    <div id="pwa-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-black/75 backdrop-blur-xs" onclick="closeModalOnBackdrop(event, 'pwa-modal')">
+        <div class="t-card rounded-t-3xl sm:rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl sheet-in p-5 sm:p-6 relative space-y-4">
+            <div class="w-10 h-1 rounded-full bg-slate-500/40 mx-auto mb-1 sm:hidden"></div>
+            <button onclick="closeModal('pwa-modal')" aria-label="Fechar" class="absolute top-4 right-4 w-9 h-9 rounded-full t-elevated hover:opacity-80 flex items-center justify-center t-muted hover:t-text font-bold text-lg cursor-pointer">×</button>
+            <div>
+                <span class="inline-block text-[11px] font-bold uppercase tracking-wider t-cyan-bg border px-2.5 py-0.5 rounded-full mb-1.5">PWA Offline</span>
+                <h3 class="font-serif text-xl font-bold t-text">📲 Transformar em App Android</h3>
+                <p class="text-xs t-muted mt-1 leading-relaxed">
+                    Para instalar na tela inicial do Android em tela cheia e 100% offline, coloque os 4 arquivos abaixo na mesma pasta e suba de graça no <strong>Netlify Drop</strong> ou <strong>GitHub Pages</strong>.
+                </p>
+            </div>
+
+            <!-- Botão de instalação direta (aparece quando já estiver hospedado em HTTPS) -->
+            <div id="pwa-native-install-box" class="hidden t-emerald-bg border rounded-xl p-3.5 space-y-2">
+                <p class="text-xs font-semibold">Este navegador já suporta a instalação direta do app!</p>
+                <button onclick="triggerNativeInstall()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-bold cursor-pointer">
+                    📲 Instalar na Tela Inicial Agora
+                </button>
+            </div>
+
+            <!-- Downloads prontos do Kit PWA -->
+            <div class="t-elevated rounded-xl p-4 space-y-2.5">
+                <div class="text-xs font-bold uppercase tracking-wider t-gold">1. Baixe os arquivos do Kit PWA</div>
+                <p class="text-[11px] t-muted">Renomeie esta página baixada para <code class="t-text font-bold">index.html</code> e junte com estes 3 arquivos na mesma pasta:</p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+                    <button onclick="downloadPwaFile('manifest')" class="py-2.5 px-3 rounded-xl t-card hover:border-amber-500/60 text-xs font-bold t-text cursor-pointer">
+                        ⬇️ manifest.json
+                    </button>
+                    <button onclick="downloadPwaFile('sw')" class="py-2.5 px-3 rounded-xl t-card hover:border-amber-500/60 text-xs font-bold t-text cursor-pointer">
+                        ⬇️ sw.js
+                    </button>
+                    <button onclick="downloadPwaFile('icon')" class="py-2.5 px-3 rounded-xl t-card hover:border-amber-500/60 text-xs font-bold t-text cursor-pointer">
+                        ⬇️ icon.svg
+                    </button>
+                </div>
+            </div>
+
+            <div class="t-elevated rounded-xl p-4 space-y-2 text-xs t-muted leading-relaxed">
+                <div class="font-bold uppercase tracking-wider t-cyan">2. Como instalar no Android (2 min)</div>
+                <ol class="list-decimal pl-4 space-y-1.5">
+                    <li>Crie uma pasta com <strong class="t-text">index.html</strong>, <strong class="t-text">manifest.json</strong>, <strong class="t-text">sw.js</strong> e <strong class="t-text">icon.svg</strong>.</li>
+                    <li>Arraste a pasta para <strong class="t-text">app.netlify.com/drop</strong> (ou publique no GitHub Pages).</li>
+                    <li>Abra o link gerado no <strong class="t-text">Chrome do Android</strong>, toque nos 3 pontinhos (<strong class="t-text">⋮</strong>) e escolha <strong class="t-text">"Instalar aplicativo"</strong>.</li>
+                    <li>Pronto! Ele abre em tela cheia com ícone próprio e funciona <strong class="t-text">100% offline</strong>.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- SCRIPT PRINCIPAL (RPG ENGINE + RADAR SVG + BIBLIOTECA)    -->
+    <!-- ========================================================= -->
+    <script>
+        const STORAGE_KEY_READ_IDS = 'guia_estante_rpg_read_ids_v3';
+        const STORAGE_KEY_CUSTOM_BOOKS = 'guia_estante_rpg_custom_books_v3';
+        const STORAGE_KEY_THEME = 'guia_estante_rpg_theme_v3';
+
+        // Registro de Service Worker (ativo quando hospedado em HTTPS / localhost)
+        let deferredInstallPrompt = null;
+        if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
+            });
+        }
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            const box = document.getElementById('pwa-native-install-box');
+            if (box) box.classList.remove('hidden');
+        });
+
+        // 5 ATRIBUTOS UNIVERSAIS
+        const ATTRIBUTES = [
+            { key: 'imaginacao', label: 'Imaginação & Épico', short: 'Imaginação', icon: '⚔️', desc: 'Fantasia, ficção científica, aventura, mitologia e grandes jornadas.' },
+            { key: 'profundidade', label: 'Profundidade', short: 'Profundidade', icon: '🕯️', desc: 'Psicologia, filosofia, drama humano, emoção e dilemas morais.' },
+            { key: 'estrategia', label: 'Estratégia', short: 'Estratégia', icon: '♟️', desc: 'Poder, política, negócios, gestão de risco, liderança e sistemas.' },
+            { key: 'sagacidade', label: 'Sagacidade', short: 'Sagacidade', icon: '🔍', desc: 'Mistério, investigação, lógica, humor inteligente, sátira e crítica.' },
+            { key: 'saber', label: 'Saber & Mundo Real', short: 'Saber', icon: '🌍', desc: 'História real, biografias, memórias, ciência, artes e cultura geral.' }
+        ];
+
+        const ATTR_MAP = Object.fromEntries(ATTRIBUTES.map(a => [a.key, a]));
+
+        const LEVEL_META = {
+            1: { name: 'Nível 1: Baixo Atrito', short: 'N1 · Fluido', badgeClass: 't-emerald-bg border', borderClass: 'lvl-border-1', mult: 1.0, when: 'Cansado / Fim de dia', mode: 'Leitura Única ou Paralelo' },
+            2: { name: 'Nível 2: Imersão', short: 'N2 · Imersão', badgeClass: 't-cyan-bg border', borderClass: 'lvl-border-2', mult: 1.3, when: 'Normal / Fim de semana', mode: 'Leitura Única' },
+            3: { name: 'Nível 3: Doses Diárias', short: 'N3 · Doses', badgeClass: 't-gold-bg border', borderClass: 'lvl-border-3', mult: 1.4, when: '10–15 min/dia (mente fresca)', mode: 'Dose Diária / Paralelo' },
+            4: { name: 'Nível 4: Chefão Final', short: 'N4 · Chefão', badgeClass: 't-rose-bg border', borderClass: 'lvl-border-4', mult: 2.2, when: 'Descansado / Hábito firme', mode: 'Leitura Única' }
+        };
+
+        // Helper para construir livro com atributos RPG
+        function mkBook(id, title, author, pages, level, vibe, collection, attr1, attr2, summary, opts = {}) {
+            const size = pages <= 200 ? 'curto' : (pages <= 450 ? 'medio' : 'calhamaco');
+            return {
+                id, title, author, pages, size, level, vibe, collection,
+                attr1, attr2: attr2 || null, summary,
+                priority: Boolean(opts.priority),
+                order: opts.order || '',
+                bridge: opts.bridge || ''
+            };
+        }
+
+        // BIBLIOTECA BASE (102 NÃO LIDOS + 21 JÁ LIDOS)
+        const DEFAULT_BOOKS = [
+            // --- CLUBE DE LITERATURA CLÁSSICA ---
+            mkBook('u1', 'O Idiota', 'Fiódor Dostoiévski', 680, 4, 'Clássico & Poesia', 'Clube de Literatura Clássica', 'profundidade', 'sagacidade', 'Romance monumental sobre um homem genuinamente bom em uma sociedade cínica.', { order: 'Leia após O Jogador e Crime e Castigo' }),
+            mkBook('u2', 'Crime e Castigo', 'Fiódor Dostoiévski', 560, 2, 'Drama Histórico', 'Clube de Literatura Clássica', 'profundidade', 'sagacidade', 'Suspense psicológico intenso sobre culpa, moralidade e redenção em São Petersburgo.', { order: '2º grande passo na Trilha dos Russos' }),
+            mkBook('u3', 'O Jogador', 'Fiódor Dostoiévski', 180, 1, 'Drama Histórico', 'Clube de Literatura Clássica', 'profundidade', 'estrategia', 'Romance curto e febril sobre obsessão, roleta e paixão desesperada.', { priority: true, order: 'Porta de entrada para Dostoiévski' }),
+            mkBook('u4', 'Cadernos do Subterrâneo', 'Fiódor Dostoiévski', 150, 3, 'Filosofia & Ideias', 'Clube de Literatura Clássica', 'profundidade', null, 'Monólogo ácido e filosófico de um homem recluso contra o racionalismo cego.'),
+            mkBook('u5', 'Notas de Inverno sobre Impressões de Verão', 'Fiódor Dostoiévski', 120, 3, 'Filosofia & Ideias', 'Clube de Literatura Clássica', 'saber', 'profundidade', 'Relato crítico e irônico das viagens de Dostoiévski pela Europa Ocidental.'),
+            mkBook('u6', 'Odisseia', 'Homero', 520, 3, 'Clássico & Poesia', 'Clube de Literatura Clássica', 'imaginacao', 'saber', 'A épica jornada de dez anos de Ulisses para retornar à ilha de Ítaca.', { order: 'Leia 1 canto por dia sem pressa' }),
+            mkBook('u7', 'Frankenstein', 'Mary Shelley', 240, 2, 'Ficção Científica', 'Clube de Literatura Clássica', 'imaginacao', 'profundidade', 'O clássico gótico que fundou a ficção científica sobre criação, ambição e abandono.'),
+            mkBook('u8', 'Chushingura: O Tesouro da Lealdade', 'Takeda Izumo et al.', 280, 2, 'Aventura', 'Clube de Literatura Clássica', 'imaginacao', 'estrategia', 'A lendária história dos 47 Ronin, marcada por honra, estratégia e vingança.', { bridge: 'Os Três Mosqueteiros' }),
+            mkBook('u9', 'O Mestre e Margarida', 'Mikhail Bulgákov', 440, 2, 'Fantasia', 'Clube de Literatura Clássica', 'sagacidade', 'imaginacao', 'Sátira caótica e genial em que o Diabo visita a Moscou soviética com um gato falante.'),
+            mkBook('u10', 'Diabolíada', 'Mikhail Bulgákov', 110, 3, 'Humor & Sátira', 'Clube de Literatura Clássica', 'sagacidade', 'imaginacao', 'Novela absurda e satírica sobre um funcionário perdido na burocracia soviética.'),
+            mkBook('u11', 'Vida Nova', 'Dante Alighieri', 160, 3, 'Clássico & Poesia', 'Clube de Literatura Clássica', 'profundidade', 'saber', 'Prosa e poesia juvenil de Dante celebrando seu amor espiritual por Beatriz.'),
+            mkBook('u12', 'Breve Tratado em Louvor de Dante', 'Giovanni Boccaccio', 120, 3, 'Clássico & Poesia', 'Clube de Literatura Clássica', 'saber', 'profundidade', 'Biografia clássica e elogio literário à vida e obra de Dante Alighieri.'),
+            mkBook('u13', 'Viagens de Gulliver', 'Jonathan Swift', 340, 1, 'Humor & Sátira', 'Clube de Literatura Clássica', 'sagacidade', 'imaginacao', 'Sátira criativa sobre terras de gigantes, anões e cavalos sábios em episódios curtos.', { priority: true }),
+            mkBook('u14', 'A Batalha dos Livros', 'Jonathan Swift', 96, 3, 'Humor & Sátira', 'Clube de Literatura Clássica', 'sagacidade', 'saber', 'Sátira curta onde livros antigos e modernos travam guerra literal numa biblioteca.'),
+            mkBook('u15', 'Saga de Njáll', 'Anônimo', 480, 4, 'Clássico & Poesia', 'Clube de Literatura Clássica', 'imaginacao', 'saber', 'A maior saga islandesa medieval: honra, leis, intrigas familiares e sangue.'),
+            mkBook('u16', 'Saga de Gunnlaugr Língua-de-Serpente', 'Anônimo', 110, 3, 'Clássico & Poesia', 'Clube de Literatura Clássica', 'imaginacao', 'saber', 'Saga nórdica curta sobre poetas rivais, destino e um triângulo amoroso trágico.'),
+            mkBook('u17', 'A Serpente Ouroboros', 'E. R. Eddison', 540, 4, 'Fantasia', 'Clube de Literatura Clássica', 'imaginacao', null, 'Alta fantasia épica pré-Tolkien com guerras grandiosas e linguagem arcaica exigente.'),
+            mkBook('u18', 'Moby Dick', 'Herman Melville', 650, 4, 'Aventura', 'Clube de Literatura Clássica', 'imaginacao', 'profundidade', 'Épico filosófico sobre obsessão, intercalado por capítulos enciclopédicos sobre baleias.'),
+            mkBook('u19', 'Anna Kariênina', 'Lev Tolstói', 820, 4, 'Drama Histórico', 'Clube de Literatura Clássica', 'profundidade', 'saber', 'Calhamaço majestoso sobre sociedade russa, amor, ciúme e família em ritmo pausado.'),
+            mkBook('u20', 'Os Trabalhadores do Mar', 'Victor Hugo', 460, 2, 'Aventura', 'Clube de Literatura Clássica', 'imaginacao', 'profundidade', 'Heroísmo romântico de um homem enfrentando tempestades e criaturas abissais por amor.'),
+            mkBook('u21', 'O Último Dia de um Condenado', 'Victor Hugo', 130, 3, 'Drama Histórico', 'Clube de Literatura Clássica', 'profundidade', null, 'Relato visceral e curto das horas finais de um prisioneiro à espera da guilhotina.'),
+            mkBook('u22', 'O Ateneu', 'Raul Pompeia', 240, 2, 'Clássico & Poesia', 'Clube de Literatura Clássica', 'profundidade', 'sagacidade', 'Clássico brasileiro sobre a dura passagem da infância à adolescência num internato.'),
+            mkBook('u23', 'Os Melhores Contos de Raul Pompeia', 'Raul Pompeia', 140, 3, 'Contos & Teatro', 'Clube de Literatura Clássica', 'profundidade', 'sagacidade', 'Seleção de contos curtos que revelam o olhar crítico e poético do autor.'),
+            mkBook('u24', 'As Aventuras de Tom Sawyer', 'Mark Twain', 240, 1, 'Aventura', 'Clube de Literatura Clássica', 'imaginacao', 'sagacidade', 'Leitura leve, bem-humorada e episódica sobre as travessuras de um garoto astuto.', { priority: true, bridge: 'Um Conto de Natal' }),
+            mkBook('u25', 'As Viagens de Tom Sawyer', 'Mark Twain', 120, 1, 'Aventura', 'Clube de Literatura Clássica', 'imaginacao', 'sagacidade', 'Continuação curtinha e divertida com Tom, Huck e Jim cruzando o oceano de balão.'),
+            mkBook('u26', 'Um Conto de Duas Cidades', 'Charles Dickens', 420, 2, 'Drama Histórico', 'Clube de Literatura Clássica', 'profundidade', 'saber', 'Drama épico e emocionante entre Londres e Paris no auge da Revolução Francesa.', { priority: true, bridge: 'Os Três Mosqueteiros & Um Conto de Natal' }),
+            mkBook('u27', 'O Estranho Caso de Dr. Jekyll e Mr. Hyde', 'Robert Louis Stevenson', 120, 1, 'Mistério & Suspense', 'Clube de Literatura Clássica', 'sagacidade', 'profundidade', 'Mistério vitoriano eletrizante e curto sobre a dualidade entre o bem e o mal.', { priority: true, bridge: 'Sherlock Holmes' }),
+            mkBook('u28', 'O Barco de Takase', 'Ogai Mori', 100, 3, 'Contos & Teatro', 'Clube de Literatura Clássica', 'profundidade', 'saber', 'Contos japoneses contemplativos sobre dilemas morais, honra e compaixão.'),
+
+            // --- VICTOR HUGO / NÃO-FICÇÃO / JÚLIO VERNE / TOLKIEN ---
+            mkBook('u29', 'Os Miseráveis', 'Victor Hugo', 1500, 2, 'Drama Histórico', 'Victor Hugo', 'profundidade', 'saber', 'Épico monumental sobre justiça, redenção, amor e miséria na França do século XIX.'),
+            mkBook('u30', 'Princípios: Vida e Trabalho', 'Ray Dalio', 592, 3, 'Filosofia & Ideias', 'Não-Ficção & Estratégia', 'estrategia', 'saber', 'Manual prático de tomada de decisão, gestão e aprendizado com erros.'),
+            mkBook('u31', 'As 48 Leis do Poder', 'Robert Greene', 544, 3, 'Filosofia & Ideias', 'Não-Ficção & Estratégia', 'estrategia', 'saber', 'Análise histórica de dinâmicas de poder, influência e estratégia social.'),
+            mkBook('u32', 'A Ilha Misteriosa', 'Júlio Verne', 560, 2, 'Aventura', 'Júlio Verne', 'imaginacao', 'saber', 'Náufragos usam ciência e engenhosidade para sobreviver em uma ilha cheia de segredos.'),
+            mkBook('u33', 'Cinco Semanas em um Balão', 'Júlio Verne', 288, 1, 'Aventura', 'Júlio Verne', 'imaginacao', 'saber', 'Expedição ágil e pioneira cruzando o continente africano a bordo de um balão.'),
+            mkBook('u34', 'Vinte Mil Léguas Submarinas', 'Júlio Verne', 384, 2, 'Ficção Científica', 'Júlio Verne', 'imaginacao', 'saber', 'Viagem fascinante pelos oceanos a bordo do submarino Náutilus do Capitão Nemo.'),
+            mkBook('u35', 'Da Terra à Lua', 'Júlio Verne', 192, 1, 'Ficção Científica', 'Júlio Verne', 'imaginacao', 'sagacidade', 'Aventura curta e engenhosa sobre um clube de artilharia tentando lançar um projétil à Lua.', { priority: true }),
+            mkBook('u36', 'Viagem ao Centro da Terra', 'Júlio Verne', 256, 1, 'Aventura', 'Júlio Verne', 'imaginacao', 'saber', 'Ritmo acelerado descendo por vulcões até um mundo pré-histórico subterrâneo.', { priority: true }),
+            mkBook('u37', 'A Volta ao Mundo em 80 Dias', 'Júlio Verne', 240, 1, 'Aventura', 'Júlio Verne', 'imaginacao', 'sagacidade', 'Corrida contra o relógio cheia de reviravoltas, humor britânico e capítulos curtíssimos.', { priority: true, bridge: 'Os Três Mosqueteiros' }),
+            mkBook('u38', 'O Hobbit', 'J. R. R. Tolkien', 336, 1, 'Fantasia', 'Tolkien', 'imaginacao', null, 'Aventura encantadora e fluida de Bilbo Bolseiro com anões em busca do tesouro de Smaug.', { priority: true, order: '1º livro da Trilha Tolkien', bridge: 'Rangers' }),
+            mkBook('u39', 'O Senhor dos Anéis: A Sociedade do Anel', 'J. R. R. Tolkien', 576, 2, 'Fantasia', 'Tolkien', 'imaginacao', 'profundidade', 'Início da grande jornada para destruir o Um Anel — começo cadenciado, depois épico.', { order: '2º da Trilha Tolkien (após O Hobbit)' }),
+            mkBook('u40', 'O Senhor dos Anéis: As Duas Torres', 'J. R. R. Tolkien', 464, 2, 'Fantasia', 'Tolkien', 'imaginacao', 'estrategia', 'A Sociedade se divide entre batalhas monumentais e a travessia sombria rumo a Mordor.', { order: '3º da Trilha Tolkien' }),
+            mkBook('u41', 'O Senhor dos Anéis: O Retorno do Rei', 'J. R. R. Tolkien', 528, 2, 'Fantasia', 'Tolkien', 'imaginacao', 'profundidade', 'Clímax inesquecível da Guerra do Anel e conclusão emocional da trilogia.', { order: '4º da Trilha Tolkien' }),
+            mkBook('u42', 'O Silmarillion', 'J. R. R. Tolkien', 496, 4, 'Fantasia', 'Tolkien', 'imaginacao', 'saber', 'Mitologia bíblica e densa sobre a criação da Terra-Média e as Guerras das Joias.', { order: '5º da Trilha Tolkien (após SdA)' }),
+            mkBook('u43', 'Os Filhos de Húrin', 'J. R. R. Tolkien', 288, 4, 'Fantasia', 'Tolkien', 'imaginacao', 'profundidade', 'Tragédia sombria e heroica da Primeira Era sobre a maldição da casa de Húrin.', { order: 'Após O Silmarillion' }),
+            mkBook('u44', 'Beren e Lúthien', 'J. R. R. Tolkien', 368, 4, 'Fantasia', 'Tolkien', 'imaginacao', 'saber', 'Evolução literária da maior história de amor da Terra-Média em várias versões.', { order: 'Após O Silmarillion' }),
+            mkBook('u45', 'A Queda de Gondolin', 'J. R. R. Tolkien', 304, 4, 'Fantasia', 'Tolkien', 'imaginacao', 'saber', 'Estudo e narrativa épica da destruição da última cidade élfica oculta.', { order: 'Após O Silmarillion' }),
+
+            // --- DUNA / SCI-FI / DARKSIDE / SHAKESPEARE ---
+            mkBook('u46', 'Duna', 'Frank Herbert', 680, 2, 'Ficção Científica', 'Duna', 'imaginacao', 'estrategia', 'Épico de ficção científica, intriga política e ecologia em um planeta deserto.', { order: '1º livro da Saga Duna', bridge: 'A Guerra da Papoula' }),
+            mkBook('u47', 'Messias de Duna', 'Frank Herbert', 272, 2, 'Ficção Científica', 'Duna', 'estrategia', 'imaginacao', 'Continuação mais curta e introspectiva sobre o peso do poder e das profecias.', { order: '2º livro de Duna' }),
+            mkBook('u48', 'Filhos de Duna', 'Frank Herbert', 464, 2, 'Ficção Científica', 'Duna', 'imaginacao', 'estrategia', 'Conspirações imperiais e o destino dos herdeiros de Paul Atreides em Arrakis.', { order: '3º livro de Duna' }),
+            mkBook('u49', 'Imperador Deus de Duna', 'Frank Herbert', 480, 4, 'Ficção Científica', 'Duna', 'profundidade', 'estrategia', 'O volume mais filosófico da saga: diálogos profundos sobre tirania e futuro humano.', { order: '4º livro de Duna' }),
+            mkBook('u50', 'Hereges de Duna', 'Frank Herbert', 544, 4, 'Ficção Científica', 'Duna', 'imaginacao', 'estrategia', 'Ação complexa e novas facções milênios após os eventos anteriores.', { order: '5º livro de Duna' }),
+            mkBook('u51', 'Herdeiras de Duna', 'Frank Herbert', 512, 4, 'Ficção Científica', 'Duna', 'estrategia', 'imaginacao', 'Encerramento da hexalogia original focado nas manobras políticas da Bene Gesserit.', { order: '6º livro de Duna' }),
+            mkBook('u52', 'O Guia Definitivo do Mochileiro das Galáxias', 'Douglas Adams', 784, 1, 'Humor & Sátira', 'Ficção Científica', 'sagacidade', 'imaginacao', 'Comédia espacial absurdamente inteligente — leia um volume por vez sem pressa.', { priority: true }),
+            mkBook('u53', 'Star Wars: Trilogia Clássica', 'George Lucas et al.', 600, 1, 'Ficção Científica', 'DarkSide', 'imaginacao', null, 'Novelização fluida e nostálgica dos episódios IV, V e VI no espaço.'),
+            mkBook('u54', 'O Retrato de Dorian Gray', 'Oscar Wilde', 320, 2, 'Clássico & Poesia', 'DarkSide', 'profundidade', 'sagacidade', 'Romance elegante, ácido e sombrio sobre vaidade, arte e corrupção moral.'),
+            mkBook('u55', 'O Jardim Secreto', 'Frances Hodgson Burnett', 320, 1, 'Drama Histórico', 'DarkSide', 'profundidade', 'imaginacao', 'História encantadora, sensível e fluida sobre cura emocional e amizade.'),
+            mkBook('u56', 'O Príncipe', 'Nicolau Maquiavel', 160, 3, 'Filosofia & Ideias', 'Política & Estratégia', 'estrategia', 'saber', 'Tratado clássico e direto sobre realismo político, liderança e manutenção do poder.'),
+            mkBook('u57', 'A Máquina do Tempo', 'H. G. Wells', 144, 1, 'Ficção Científica', 'Ficção Científica', 'imaginacao', 'profundidade', 'Novela curta e envolvente sobre um cientista que viaja ao futuro distante da humanidade.', { priority: true }),
+            mkBook('u58', 'As Crônicas de Nárnia', 'C. S. Lewis', 752, 3, 'Fantasia', 'Fantasia', 'imaginacao', 'profundidade', 'Sete livros curtos de fantasia clássica para ler um por vez sem pressa.'),
+            mkBook('u59', 'Sonho de uma Noite de Verão', 'William Shakespeare', 128, 3, 'Contos & Teatro', 'Shakespeare', 'sagacidade', 'imaginacao', 'Comédia mágica e leve sobre amores trocados em uma floresta encantada.'),
+            mkBook('u60', 'O Mercador de Veneza', 'William Shakespeare', 144, 3, 'Contos & Teatro', 'Shakespeare', 'sagacidade', 'profundidade', 'Peça afiada sobre contratos, justiça, preconceito e retórica nos tribunais.'),
+            mkBook('u61', 'A Megera Domada', 'William Shakespeare', 144, 3, 'Contos & Teatro', 'Shakespeare', 'sagacidade', null, 'Comédia teatral ágil de duelos verbais e tramas de casamento em Pádua.'),
+            mkBook('u62', 'Macbeth', 'William Shakespeare', 128, 2, 'Contos & Teatro', 'Shakespeare', 'profundidade', 'estrategia', 'Tragédia curta, sombria e eletrizante sobre ambição desmedida e culpa.'),
+            mkBook('u63', 'Otelo', 'William Shakespeare', 160, 2, 'Contos & Teatro', 'Shakespeare', 'profundidade', 'estrategia', 'Estudo devastador sobre manipulação psicológica e ciúme orquestrado por Iago.'),
+            mkBook('u64', 'Hamlet', 'William Shakespeare', 192, 2, 'Contos & Teatro', 'Shakespeare', 'profundidade', 'sagacidade', 'A maior tragédia sobre dúvida, vingança e existência humana no teatro ocidental.'),
+            mkBook('u65', 'Romeu e Julieta', 'William Shakespeare', 160, 2, 'Contos & Teatro', 'Shakespeare', 'profundidade', null, 'Tragédia poética e acelerada sobre paixão jovem em meio ao ódio entre famílias.'),
+
+            // --- DOM QUIXOTE / ALICE / HESSE / CAMUS ---
+            mkBook('u66', 'Dom Quixote (Vol. 1 e 2)', 'Miguel de Cervantes', 1200, 3, 'Humor & Sátira', 'Clássicos', 'sagacidade', 'imaginacao', 'Aventuras episódicas e hilárias do cavaleiro da triste figura e Sancho Pança.'),
+            mkBook('u67', 'Alice no País das Maravilhas', 'Lewis Carroll', 208, 1, 'Fantasia', 'DarkSide', 'imaginacao', 'sagacidade', 'Viagem surreal cheia de trocadilhos lógicos, humor nonsense e personagens icônicos.'),
+            mkBook('u68', 'Alice Através do Espelho', 'Lewis Carroll', 224, 1, 'Fantasia', 'DarkSide', 'imaginacao', 'sagacidade', 'Continuação estruturada como uma partida de xadrez cheia de enigmas divertidos.'),
+            mkBook('u69', 'Sidarta', 'Hermann Hesse', 160, 2, 'Filosofia & Ideias', 'Hermann Hesse', 'profundidade', null, 'Jornada espiritual poética e serena em busca de sentido e iluminação na Índia antiga.'),
+            mkBook('u70', 'Demian', 'Hermann Hesse', 192, 2, 'Filosofia & Ideias', 'Hermann Hesse', 'profundidade', null, 'Romance de formação intenso sobre autoconhecimento e rompimento com convenções.'),
+            mkBook('u71', 'O Lobo da Estepe', 'Hermann Hesse', 256, 2, 'Filosofia & Ideias', 'Hermann Hesse', 'profundidade', 'imaginacao', 'Mergulho psicológico e surreal no conflito entre o espírito solitário e a vida burguesa.'),
+            mkBook('u72', 'O Mito de Sísifo', 'Albert Camus', 160, 3, 'Filosofia & Ideias', 'Camus', 'profundidade', null, 'Ensaio filosófico central sobre o absurdo da existência e a escolha de viver plenamente.'),
+            mkBook('u73', 'O Estrangeiro', 'Albert Camus', 128, 1, 'Clássico & Poesia', 'Camus', 'profundidade', null, 'Romance curtíssimo, hipnótico e direto sobre indiferença, acaso e julgamento social.', { priority: true }),
+            mkBook('u74', 'A Peste', 'Albert Camus', 288, 2, 'Drama Histórico', 'Camus', 'profundidade', 'saber', 'Crônica humana e filosófica de uma cidade isolada enfrentando uma epidemia.'),
+            mkBook('u75', 'A Queda', 'Albert Camus', 128, 3, 'Filosofia & Ideias', 'Camus', 'profundidade', 'sagacidade', 'Confissão irônica e cortante de um ex-advogado em um bar de Amsterdã.'),
+
+            // --- TALEB / ORWELL / DICKENS / DANTE / VERISSIMO / OUTROS ---
+            mkBook('u76', 'A Arte da Guerra', 'Sun Tzu', 128, 3, 'Filosofia & Ideias', 'Política & Estratégia', 'estrategia', 'saber', 'Aforismos milenares sobre tática, preparo e vencer conflitos com inteligência.'),
+            mkBook('u77', 'A Morte de Ivan Ilitch', 'Lev Tolstói', 96, 1, 'Clássico & Poesia', 'Clássicos Russos', 'profundidade', null, 'Novela curtíssima e transformadora sobre o que realmente importa diante da finitude.', { priority: true }),
+            mkBook('u78', 'A Metamorfose', 'Franz Kafka', 96, 1, 'Clássico & Poesia', 'Clássicos', 'profundidade', 'imaginacao', 'Clássico curto e marcante sobre um homem que acorda transformado em inseto.', { priority: true }),
+            mkBook('u79', 'Antifrágil', 'Nassim Nicholas Taleb', 608, 3, 'Filosofia & Ideias', 'Taleb', 'estrategia', 'saber', 'Como sistemas, ideias e pessoas podem se fortalecer com o caos e a incerteza.'),
+            mkBook('u80', 'Arriscando a Própria Pele', 'Nassim Nicholas Taleb', 336, 3, 'Filosofia & Ideias', 'Taleb', 'estrategia', 'sagacidade', 'Ensaios provocadores sobre ética, simetria de risco e responsabilidade real.'),
+            mkBook('u81', 'A Lógica do Cisne Negro', 'Nassim Nicholas Taleb', 464, 3, 'Filosofia & Ideias', 'Taleb', 'estrategia', 'saber', 'O impacto gigantesco de eventos raros e imprevisíveis na história e nos mercados.'),
+            mkBook('u82', 'A Bailarina de Auschwitz', 'Edith Eva Eger', 368, 2, 'Drama Histórico', 'Memórias & História', 'saber', 'profundidade', 'Memórias reais e emocionantes de sobrevivência, perdão e liberdade interior.'),
+            mkBook('u83', 'Dentro da Baleia e Outros Ensaios', 'George Orwell', 224, 3, 'Filosofia & Ideias', 'Orwell', 'sagacidade', 'saber', 'Ensaios lúcidos de Orwell sobre literatura, política e linguagem clara.'),
+            mkBook('u84', 'A Revolução dos Bichos', 'George Orwell', 152, 1, 'Humor & Sátira', 'Orwell', 'estrategia', 'sagacidade', 'Fábula política curtíssima, genial e de leitura rapidíssima sobre corrupção do poder.', { priority: true }),
+            mkBook('u85', '1984', 'George Orwell', 336, 1, 'Ficção Científica', 'Orwell', 'estrategia', 'profundidade', 'Distopia eletrizante sobre vigilância totalitária, controle da verdade e resistência.', { priority: true }),
+            mkBook('u86', 'A Arte de Viver (Encheiridion)', 'Epicteto', 128, 3, 'Filosofia & Ideias', 'Filosofia', 'profundidade', 'estrategia', 'Manual estoico em trechos curtos para foco, serenidade e domínio do que depende de você.'),
+            mkBook('u87', 'A Velha Loja de Curiosidades (Vol. 1 e 2)', 'Charles Dickens', 680, 2, 'Drama Histórico', 'Dickens', 'profundidade', 'sagacidade', 'Romance emocionante de Dickens sobre a pequena Nell e seu avô fugindo de dívidas.'),
+            mkBook('u88', 'A Divina Comédia: Inferno', 'Dante Alighieri', 240, 3, 'Clássico & Poesia', 'Dante', 'imaginacao', 'profundidade', 'Descida poética pelos nove círculos do Inferno guiada por Virgílio (1 canto/dia).', { order: '1º volume da Divina Comédia' }),
+            mkBook('u89', 'A Divina Comédia: Purgatório', 'Dante Alighieri', 240, 3, 'Clássico & Poesia', 'Dante', 'profundidade', 'imaginacao', 'A escalada da montanha da purificação, esperança e renovação espiritual.', { order: '2º volume da Divina Comédia' }),
+            mkBook('u90', 'A Divina Comédia: Paraíso', 'Dante Alighieri', 240, 3, 'Clássico & Poesia', 'Dante', 'profundidade', 'saber', 'Ascensão filosófica e luminosa pelas esferas celestes ao lado de Beatriz.', { order: '3º volume da Divina Comédia' }),
+            mkBook('u91', 'A Biblioteca da Meia-Noite', 'Matt Haig', 308, 1, 'Fantasia', 'Contemporâneo', 'profundidade', 'imaginacao', 'Leitura super fluida e acolhedora sobre escolhas, arrependimentos e vidas possíveis.', { priority: true }),
+            mkBook('u92', 'O Morro dos Ventos Uivantes', 'Emily Brontë', 368, 2, 'Drama Histórico', 'Clássicos', 'profundidade', null, 'Drama gótico arrebatador de paixão obsessiva e vingança nas charnecas inglesas.'),
+            mkBook('u93', 'O Jardim do Diabo', 'Luis Fernando Verissimo', 160, 1, 'Mistério & Suspense', 'Verissimo', 'sagacidade', null, 'Romance ágil e bem-humorado misturando mistério literário e ironia fina.'),
+            mkBook('u94', 'O Clube dos Anjos', 'Luis Fernando Verissimo', 144, 1, 'Mistério & Suspense', 'Verissimo', 'sagacidade', null, 'Suspense cômico irresistível sobre amigos que morrem após jantares deliciosos.', { priority: true }),
+            mkBook('u95', 'Borges e os Orangotangos Eternos', 'Luis Fernando Verissimo', 144, 1, 'Mistério & Suspense', 'Verissimo', 'sagacidade', 'saber', 'Mistério policial divertido que homenageia Poe e Jorge Luis Borges.', { bridge: 'Sherlock Holmes' }),
+            mkBook('u96', 'O Opositor', 'Luis Fernando Verissimo', 144, 1, 'Humor & Sátira', 'Verissimo', 'sagacidade', null, 'Novela curta e inventiva sobre um homem misterioso que desafia a todos.'),
+            mkBook('u97', 'A Décima Segunda Noite', 'Luis Fernando Verissimo', 160, 1, 'Humor & Sátira', 'Verissimo', 'sagacidade', null, 'Releitura espirituosa e leve inspirada em Shakespeare com humor brasileiro.'),
+            mkBook('u98', 'Os Espiões', 'Luis Fernando Verissimo', 144, 1, 'Mistério & Suspense', 'Verissimo', 'sagacidade', null, 'Trama rápida e irônica de amigos que viram detetives amadores por causa de um manuscrito.'),
+            mkBook('u99', 'Mitos e Sagas Nórdicos', 'Vários Autores', 240, 3, 'Clássico & Poesia', 'Mitologia', 'imaginacao', 'saber', 'Compilação acessível de mitos de Odin, Thor e Loki em narrativas curtas.'),
+            mkBook('u100', 'Contos e Lendas Nórdicos', 'Vários Autores', 240, 3, 'Contos & Teatro', 'Mitologia', 'imaginacao', 'saber', 'Histórias folclóricas escandinavas perfeitas para ler em pequenas doses.'),
+            mkBook('u101', 'Ensaio sobre a Cegueira', 'José Saramago', 312, 4, 'Drama Histórico', 'Contemporâneo', 'profundidade', 'estrategia', 'Alegoria impactante sobre uma epidemia de cegueira branca em estilo sem pontuação tradicional.'),
+            mkBook('u102', 'Jantar Secreto', 'Raphael Montes', 368, 1, 'Mistério & Suspense', 'Contemporâneo', 'sagacidade', 'estrategia', 'Thriller nacional ágil e tenso sobre jovens que organizam jantares clandestinos no Rio.'),
+
+            // --- 21 LIVROS JÁ LIDOS (BASE INICIAL DO PERFIL RPG) ---
+            mkBook('r1', 'Os Três Mosqueteiros', 'Alexandre Dumas', 640, 1, 'Aventura', 'Clube de Literatura Clássica', 'imaginacao', 'estrategia', 'Clássico de capa e espada cheio de duelos, camaradagem e intrigas políticas.'),
+            mkBook('r2', 'Um Conto de Natal', 'Charles Dickens', 120, 1, 'Clássico & Poesia', 'Dickens', 'profundidade', 'imaginacao', 'Fábula natalina emocionante sobre transformação, generosidade e redenção.'),
+            mkBook('r3', 'A Guerra da Papoula', 'R. F. Kuang', 544, 2, 'Fantasia', 'Trilogia da Papoula', 'estrategia', 'imaginacao', 'Fantasia militar sombria e estratégica inspirada na história da China.'),
+            mkBook('r4', 'A República do Dragão', 'R. F. Kuang', 640, 2, 'Fantasia', 'Trilogia da Papoula', 'estrategia', 'imaginacao', 'Guerra civil, alianças políticas e o custo do poder na continuação da saga.'),
+            mkBook('r5', 'A Deusa em Chamas', 'R. F. Kuang', 624, 2, 'Fantasia', 'Trilogia da Papoula', 'estrategia', 'profundidade', 'Conclusão explosiva sobre revolução, império e consequências da guerra.'),
+            mkBook('r6', 'Rangers: Ordem dos Arqueiros (Vol. 1–12)', 'John Flanagan', 1200, 1, 'Aventura', 'Rangers', 'imaginacao', 'estrategia', 'Série de aventura medieval ágil sobre tática, amizade e missões dos Arqueiros.'),
+            mkBook('r7', 'Sherlock Holmes: Obra Completa (Vol. 1–4)', 'Arthur Conan Doyle', 1100, 1, 'Mistério & Suspense', 'Sherlock Holmes', 'sagacidade', null, 'O mestre da dedução lógica em casos icônicos na Londres vitoriana.'),
+            mkBook('r8', 'Dom Casmurro', 'Machado de Assis', 256, 2, 'Clássico & Poesia', 'Machado de Assis', 'sagacidade', 'profundidade', 'Obra-prima sobre ciúme, memória não confiável e ironia fina.'),
+            mkBook('r9', 'Quincas Borba', 'Machado de Assis', 288, 2, 'Clássico & Poesia', 'Machado de Assis', 'sagacidade', 'profundidade', 'Sátira genial sobre fortuna, ambição e a filosofia do Humanitismo.'),
+            mkBook('r10', 'Esaú e Jacó', 'Machado de Assis', 272, 2, 'Clássico & Poesia', 'Machado de Assis', 'sagacidade', 'saber', 'Irmãos gêmeos rivais espelhando as mudanças políticas do Brasil.'),
+            mkBook('r11', 'A Mão e a Luva', 'Machado de Assis', 144, 1, 'Clássico & Poesia', 'Machado de Assis', 'sagacidade', 'profundidade', 'Romance romântico de estreia com toques de ironia e ambição social.'),
+            mkBook('r12', 'O Alienista', 'Machado de Assis', 96, 1, 'Humor & Sátira', 'Machado de Assis', 'sagacidade', 'profundidade', 'Novela curta e hilária sobre os limites entre razão, ciência e loucura.'),
+            mkBook('r13', 'O Pequeno Príncipe', 'Antoine de Saint-Exupéry', 96, 1, 'Fantasia', 'Clássicos', 'profundidade', 'imaginacao', 'Fábula poética atemporal sobre afeto, olhar infantil e essência da vida.'),
+            mkBook('r14', 'O Sol é para Todos', 'Harper Lee', 352, 2, 'Drama Histórico', 'Clássicos', 'profundidade', 'saber', 'História comovente sobre justiça, empatia e coragem moral no sul dos EUA.'),
+            mkBook('r15', 'Torto Arado', 'Itamar Vieira Junior', 264, 2, 'Drama Histórico', 'Contemporâneo', 'profundidade', 'saber', 'Romance brasileiro premiado sobre família, terra, memória e resistência.'),
+            mkBook('r16', 'O Homem que Calculava', 'Malba Tahan', 288, 1, 'Aventura', 'Clássicos', 'sagacidade', 'saber', 'Aventuras no Oriente resolvidas com enigmas matemáticos criativos.'),
+            mkBook('r17', 'Transformando Suor em Ouro', 'Bernardinho', 216, 1, 'Filosofia & Ideias', 'Memórias & História', 'estrategia', 'saber', 'Lições reais de disciplina, liderança e busca pela excelência no esporte.'),
+            mkBook('r18', 'Como Fazer Amigos e Influenciar Pessoas', 'Dale Carnegie', 256, 1, 'Filosofia & Ideias', 'Não-Ficção & Estratégia', 'estrategia', 'saber', 'Clássico prático sobre comunicação, empatia e relacionamentos humanos.'),
+            mkBook('r19', 'O Livro da Música Clássica', 'DK Publishing', 352, 3, 'Filosofia & Ideias', 'Artes & Cultura', 'saber', null, 'Guia visual completo sobre compositores, obras e história da música erudita.'),
+            mkBook('r20', 'Psicopato e o Retorno do Vinganso', 'Wesley Mercês', 128, 1, 'Humor & Sátira', 'Quadrinhos & Humor', 'sagacidade', 'imaginacao', 'Tirinhas e humor ácido das Crônicas de Wesley para leitura leve.'),
+            mkBook('r21', 'O Apocalipse das Capivaras', 'Wesley Mercês', 128, 1, 'Humor & Sátira', 'Quadrinhos & Humor', 'sagacidade', 'imaginacao', 'Quadrinhos bem-humorados e criativos com o universo das capivaras.')
+        ];
+
+        const DEFAULT_READ_IDS = DEFAULT_BOOKS.filter(b => b.id.startsWith('r')).map(b => b.id);
+
+        // ESTADO GLOBAL
+        let customBooks = [];
+        let allBooks = [];
+        let readIdSet = new Set(DEFAULT_READ_IDS);
+        let currentTab = 'rpg';
+
+        let decisorState = { energy: 'cansado', vibe: 'qualquer', size: 'qualquer', attr: 'qualquer', seed: 0 };
+        let catalogState = { search: '', level: 'all', vibe: 'all', size: 'all', author: 'all', attr: 'all', readiness: 'all', priorityOnly: false, sort: 'default' };
+        let comboMainBookId = 'u26';
+        let comboShuffleOffset = 0;
+        let activeTrailId = 'russos';
+
+        // =========================================================
+        // PERSISTÊNCIA LOCAL & TEMA
+        // =========================================================
+        function loadAllData() {
+            try {
+                const savedCustom = JSON.parse(localStorage.getItem(STORAGE_KEY_CUSTOM_BOOKS) || '[]');
+                customBooks = Array.isArray(savedCustom) ? savedCustom : [];
+            } catch { customBooks = []; }
+
+            allBooks = [...DEFAULT_BOOKS, ...customBooks];
+
+            try {
+                const savedRead = JSON.parse(localStorage.getItem(STORAGE_KEY_READ_IDS) || 'null');
+                readIdSet = Array.isArray(savedRead) ? new Set(savedRead) : new Set(DEFAULT_READ_IDS);
+            } catch {
+                readIdSet = new Set(DEFAULT_READ_IDS);
+            }
+
+            const savedTheme = localStorage.getItem(STORAGE_KEY_THEME) || 'dark';
+            applyTheme(savedTheme);
+        }
+
+        function saveStateToLocal() {
+            try {
+                localStorage.setItem(STORAGE_KEY_READ_IDS, JSON.stringify([...readIdSet]));
+                localStorage.setItem(STORAGE_KEY_CUSTOM_BOOKS, JSON.stringify(customBooks));
+            } catch (e) { /* ignore quota errors */ }
+        }
+
+        function applyTheme(theme) {
+            const valid = theme === 'light' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', valid);
+            localStorage.setItem(STORAGE_KEY_THEME, valid);
+            const btn = document.getElementById('theme-toggle-btn');
+            if (btn) btn.textContent = valid === 'dark' ? '☀️ Claro' : '🌙 Escuro';
+            const metaTheme = document.getElementById('meta-theme-color');
+            if (metaTheme) metaTheme.setAttribute('content', valid === 'dark' ? '#0f1117' : '#FAF7F2');
+        }
+
+        function toggleTheme() {
+            const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+            applyTheme(cur === 'dark' ? 'light' : 'dark');
+            if (currentTab === 'rpg') renderRPG();
+        }
+
+        function showToast(msg, type = 'success') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const el = document.createElement('div');
+            const styles = {
+                success: 'bg-emerald-500 text-slate-950',
+                levelup: 'bg-amber-400 text-slate-950 ring-2 ring-amber-200',
+                info: 'bg-sky-500 text-slate-950',
+                error: 'bg-rose-600 text-white'
+            };
+            el.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-xl font-bold text-xs sm:text-sm fade-in ${styles[type] || styles.success}`;
+            el.textContent = msg;
+            container.appendChild(el);
+            setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.3s'; setTimeout(() => el.remove(), 300); }, 3200);
+        }
+
+        function formatFinishDate(days) {
+            const d = new Date();
+            d.setDate(d.getDate() + days);
+            return d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' });
+        }
+
+        // =========================================================
+        // MOTOR DE XP, NÍVEL, PRONTIDÃO, CLASSE E CONQUISTAS
+        // =========================================================
+        function calcBookRewards(book) {
+            const meta = LEVEL_META[book.level] || LEVEL_META[1];
+            const mult = meta.mult;
+            const xp = Math.max(10, Math.round(book.pages * 0.50 * mult));
+            const points = { imaginacao: 0, profundidade: 0, estrategia: 0, sagacidade: 0, saber: 0 };
+            let totalPts = 0;
+
+            if (book.attr2 && book.attr2 !== book.attr1 && points.hasOwnProperty(book.attr2)) {
+                const p1 = Math.max(2, Math.round(xp * 0.14));
+                const p2 = Math.max(1, Math.round(xp * 0.06));
+                points[book.attr1] = p1;
+                points[book.attr2] = p2;
+                totalPts = p1 + p2;
+            } else {
+                const p1 = Math.max(3, Math.round(xp * 0.20));
+                points[book.attr1] = p1;
+                totalPts = p1;
+            }
+
+            const multLabel = mult.toFixed(1).replace('.', ',');
+            const formulaText = `${book.pages} págs × 0,50 × ${multLabel} (${meta.short}) = +${xp} XP`;
+            return { xp, totalPts, points, mult, formulaText };
+        }
+
+        function calcBookReadiness(book, attrTotals = null) {
+            const totals = attrTotals || computeRPGStats().attrTotals;
+            const attrKey = book.attr1;
+            const current = totals[attrKey] || 0;
+            let required = 0;
+
+            if (book.level === 1) {
+                required = 0;
+            } else if (book.level === 3) {
+                required = Math.round((50 + Math.min(80, (book.pages / 1200) * 80)) / 5) * 5;
+            } else if (book.level === 2) {
+                required = Math.round((100 + Math.min(120, (book.pages / 1000) * 120)) / 5) * 5;
+            } else if (book.level === 4) {
+                required = Math.round((220 + Math.min(140, (book.pages / 850) * 140)) / 5) * 5;
+            }
+
+            const ratio = required === 0 ? 1 : current / required;
+            const pct = required === 0 ? 100 : Math.min(100, Math.round(ratio * 100));
+            const missing = Math.max(0, required - current);
+
+            let status, label, shortLabel, icon, badgeClass, rankOrder;
+            if (required === 0 || ratio >= 1) {
+                status = 'ready';
+                label = 'Pronto para Ler';
+                shortLabel = '🟢 Pronto';
+                icon = '🟢';
+                badgeClass = 't-emerald-bg border';
+                rankOrder = 0;
+            } else if (ratio >= 0.70) {
+                status = 'challenge';
+                label = 'Desafio';
+                shortLabel = `🟡 Desafio (-${missing})`;
+                icon = '🟡';
+                badgeClass = 't-gold-bg border';
+                rankOrder = 1;
+            } else {
+                status = 'locked';
+                label = 'Upar Antes';
+                shortLabel = `🔒 Faltam ${missing}`;
+                icon = '🔒';
+                badgeClass = 't-rose-bg border';
+                rankOrder = 2;
+            }
+
+            return { attrKey, current, required, missing, pct, status, label, shortLabel, icon, badgeClass, rankOrder };
+        }
+
+        function computeRPGStats() {
+            const readBooks = allBooks.filter(b => readIdSet.has(b.id));
+            let totalXP = 0;
+            let totalPages = 0;
+            const attrTotals = { imaginacao: 0, profundidade: 0, estrategia: 0, sagacidade: 0, saber: 0 };
+
+            readBooks.forEach(b => {
+                const r = calcBookRewards(b);
+                totalXP += r.xp;
+                totalPages += b.pages;
+                for (const k of Object.keys(attrTotals)) attrTotals[k] += r.points[k];
+            });
+
+            let level = 1;
+            let xpForLevel = 350;
+            let remainingXP = totalXP;
+            while (remainingXP >= xpForLevel) {
+                remainingXP -= xpForLevel;
+                level++;
+                xpForLevel = Math.round(350 + (level - 1) * 140);
+            }
+
+            const sortedAttrs = [...ATTRIBUTES].sort((a, b) => attrTotals[b.key] - attrTotals[a.key]);
+            const top1 = sortedAttrs[0].key;
+            const top2 = sortedAttrs[1].key;
+
+            const classLookup = {
+                'imaginacao+estrategia': { title: 'Comandante de Mundos', desc: 'Une visão épica e mente tática para navegar grandes conflitos e universos.' },
+                'imaginacao+sagacidade': { title: 'Desbravador Astuto', desc: 'Atravessa grandes aventuras com humor afiado, engenhosidade e curiosidade.' },
+                'imaginacao+profundidade': { title: 'Cronista da Alma', desc: 'Equilibra fantasia e grandes jornadas com profunda sensibilidade humana.' },
+                'imaginacao+saber': { title: 'Explorador Erudito', desc: 'Conecta mitos, ciência e mundos imaginários com curiosidade histórica.' },
+                'sagacidade+estrategia': { title: 'Mestre da Dedução', desc: 'Combina pensamento lógico, ironia fina e leitura afiada de sistemas de poder.' },
+                'sagacidade+profundidade': { title: 'Observador Humano', desc: 'Enxerga as contradições da alma com ironia inteligente e empatia.' },
+                'sagacidade+saber': { title: 'Polímata Curioso', desc: 'Transforma mistério, cultura geral e humor inteligente em repertório.' },
+                'profundidade+estrategia': { title: 'Filósofo Estrategista', desc: 'Une domínio emocional e reflexão profunda a decisões lúcidas.' },
+                'profundidade+saber': { title: 'Sábio Humanista', desc: 'Conecta história real e dilemas humanos em busca de sabedoria duradoura.' },
+                'estrategia+saber': { title: 'Arquiteto de Sistemas', desc: 'Aplica história, ciência e estratégia para entender como o mundo funciona.' }
+            };
+
+            const keyA = `${top1}+${top2}`;
+            const keyB = `${top2}+${top1}`;
+            const cls = classLookup[keyA] || classLookup[keyB] || { title: 'Explorador Literário', desc: 'Equilibrando múltiplos eixos do conhecimento.' };
+
+            const ranks = ['Iniciado', 'Viajante', 'Escudeiro', 'Veterano', 'Mestre', 'Grão-Mestre', 'Lendário'];
+            const rank = ranks[Math.min(ranks.length - 1, Math.floor((level - 1) / 3))];
+
+            const achievements = [
+                { icon: '📚', title: 'Hábito Vivo', desc: 'Ler 25 livros no total', done: readBooks.length >= 25 },
+                { icon: '🐉', title: 'Guardião da Terra-Média', desc: 'Ler O Hobbit + trilogia O Senhor dos Anéis', done: ['u38','u39','u40','u41'].every(id => readIdSet.has(id)) },
+                { icon: '🏜️', title: 'Kwisatz Haderach', desc: 'Ler os 3 primeiros livros de Duna', done: ['u46','u47','u48'].every(id => readIdSet.has(id)) },
+                { icon: '❄️', title: 'Sobrevivente da Rússia', desc: 'Ler 3 clássicos russos não lidos', done: ['u1','u2','u3','u4','u19','u77'].filter(id => readIdSet.has(id)).length >= 3 },
+                { icon: '⚔️', title: 'Caçador de Chefões', desc: 'Concluir 1 livro Nível 4 (Chefão Final)', done: readBooks.some(b => b.level === 4) },
+                { icon: '🌍', title: 'Volta ao Mundo', desc: 'Ler 3 obras de Júlio Verne', done: ['u32','u33','u34','u35','u36','u37'].filter(id => readIdSet.has(id)).length >= 3 },
+                { icon: '🎭', title: 'Palco de Londres', desc: 'Ler 3 peças de William Shakespeare', done: ['u59','u60','u61','u62','u63','u64','u65'].filter(id => readIdSet.has(id)).length >= 3 },
+                { icon: '⚖️', title: 'Pentágono Equilibrado', desc: 'Atingir 150+ pontos em todos os 5 atributos', done: Object.values(attrTotals).every(v => v >= 150) }
+            ];
+
+            return { totalXP, totalPages, readCount: readBooks.length, level, remainingXP, xpForLevel, attrTotals, cls, rank, achievements };
+        }
+
+        // Radar SVG ajustado com viewBox amplo para nunca cortar textos no celular
+        function renderRadarSVG(attrTotals) {
+            const w = 440;
+            const h = 350;
+            const cx = w / 2;
+            const cy = 180;
+            const maxR = 104;
+            const values = ATTRIBUTES.map(a => attrTotals[a.key] || 0);
+            const maxVal = Math.max(100, ...values) * 1.15;
+
+            const angleFor = (i) => (-Math.PI / 2) + (i * 2 * Math.PI / ATTRIBUTES.length);
+            const pt = (i, r) => [cx + r * Math.cos(angleFor(i)), cy + r * Math.sin(angleFor(i))];
+
+            let gridHtml = '';
+            [0.25, 0.5, 0.75, 1.0].forEach(frac => {
+                const polyPts = ATTRIBUTES.map((_, i) => pt(i, maxR * frac).map(n => n.toFixed(1)).join(',')).join(' ');
+                gridHtml += `<polygon points="${polyPts}" fill="none" stroke="var(--radar-grid)" stroke-width="1" />`;
+            });
+
+            let axesHtml = '';
+            ATTRIBUTES.forEach((_, i) => {
+                const [x, y] = pt(i, maxR);
+                axesHtml += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--radar-grid)" stroke-width="1" />`;
+            });
+
+            const dataPts = ATTRIBUTES.map((a, i) => {
+                const r = Math.max(8, (attrTotals[a.key] / maxVal) * maxR);
+                return pt(i, r);
+            });
+            const dataPolyStr = dataPts.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+
+            let dotsHtml = '';
+            dataPts.forEach(([x, y]) => {
+                dotsHtml += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="var(--radar-point)" stroke="var(--bg-card)" stroke-width="1.5" />`;
+            });
+
+            let labelsHtml = '';
+            ATTRIBUTES.forEach((a, i) => {
+                const [lx, ly] = pt(i, maxR + 24);
+                const anchor = Math.abs(lx - cx) < 10 ? 'middle' : (lx > cx ? 'start' : 'end');
+                const yOffset = i === 0 ? -12 : 0;
+                labelsHtml += `
+                    <text x="${lx.toFixed(1)}" y="${(ly + yOffset - 2).toFixed(1)}" text-anchor="${anchor}" fill="var(--text-main)" font-size="12" font-weight="700">${a.icon} ${a.short}</text>
+                    <text x="${lx.toFixed(1)}" y="${(ly + yOffset + 13).toFixed(1)}" text-anchor="${anchor}" fill="var(--accent-cyan)" font-size="11" font-weight="700">${attrTotals[a.key]} pts</text>
+                `;
+            });
+
+            return `
+                <svg viewBox="0 0 ${w} ${h}" class="w-full h-auto block">
+                    ${gridHtml}
+                    ${axesHtml}
+                    <polygon points="${dataPolyStr}" fill="var(--radar-fill)" stroke="var(--radar-stroke)" stroke-width="2.5" stroke-linejoin="round" />
+                    ${dotsHtml}
+                    ${labelsHtml}
+                </svg>
+            `;
+        }
+
+        function renderRPG() {
+            const stats = computeRPGStats();
+            const pct = Math.min(100, Math.round((stats.remainingXP / stats.xpForLevel) * 100));
+
+            document.getElementById('rpg-level-badge').textContent = `NÍVEL ${stats.level}`;
+            document.getElementById('rpg-rank-badge').textContent = `Patente: ${stats.rank}`;
+            document.getElementById('rpg-class-title').textContent = stats.cls.title;
+            document.getElementById('rpg-class-desc').textContent = stats.cls.desc;
+            document.getElementById('rpg-total-xp').textContent = stats.totalXP.toLocaleString('pt-BR');
+            document.getElementById('rpg-total-books').textContent = stats.readCount;
+            document.getElementById('rpg-total-pages').textContent = stats.totalPages.toLocaleString('pt-BR');
+            document.getElementById('rpg-next-level-label').textContent = `Nível ${stats.level + 1}`;
+            document.getElementById('rpg-xp-bar-text').textContent = `${stats.remainingXP} / ${stats.xpForLevel} XP (${pct}%)`;
+            document.getElementById('rpg-xp-bar-fill').style.width = `${pct}%`;
+
+            document.getElementById('rpg-radar-container').innerHTML = renderRadarSVG(stats.attrTotals);
+
+            const maxAttr = Math.max(100, ...Object.values(stats.attrTotals));
+            document.getElementById('rpg-attributes-list').innerHTML = ATTRIBUTES.map(a => {
+                const val = stats.attrTotals[a.key];
+                const barPct = Math.min(100, Math.round((val / maxAttr) * 100));
+                return `
+                    <div class="t-elevated rounded-xl p-3 space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <span class="text-base">${a.icon}</span>
+                                <span class="font-bold text-xs sm:text-sm t-text truncate">${a.label}</span>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <span class="text-xs font-bold t-cyan">${val} pts</span>
+                                <button onclick="jumpToCatalogByAttr('${a.key}')" class="px-2.5 py-1 rounded-lg t-gold-bg border text-[11px] font-bold hover:opacity-85 cursor-pointer">Upar →</button>
+                            </div>
+                        </div>
+                        <div class="w-full h-2 rounded-full t-card overflow-hidden">
+                            <div class="h-full rounded-full bg-gradient-to-r from-sky-400 to-amber-400" style="width:${barPct}%"></div>
+                        </div>
+                        <p class="text-[11px] t-muted">${a.desc}</p>
+                    </div>
+                `;
+            }).join('');
+
+            const unlocked = stats.achievements.filter(a => a.done).length;
+            document.getElementById('rpg-achievements-count').textContent = `${unlocked} / ${stats.achievements.length} Desbloqueadas`;
+            document.getElementById('rpg-achievements-grid').innerHTML = stats.achievements.map(a => `
+                <div class="rounded-xl p-3.5 border transition-all ${a.done ? 't-gold-bg' : 't-elevated opacity-60'}">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-xl">${a.icon}</span>
+                        <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${a.done ? 'bg-amber-500 text-slate-950' : 't-card t-muted'}">${a.done ? 'Desbloqueada' : 'Bloqueada'}</span>
+                    </div>
+                    <div class="font-bold text-xs sm:text-sm t-text">${a.title}</div>
+                    <div class="text-[11px] t-muted mt-0.5">${a.desc}</div>
+                </div>
+            `).join('');
+        }
+
+        function jumpToCatalogByAttr(attrKey) {
+            resetCatalogFilters(false);
+            catalogState.attr = attrKey;
+            document.getElementById('filter-attr').value = attrKey;
+            switchTab('catalogo');
+            renderCatalog();
+        }
+
+        function jumpToUpAttr(attrKey) {
+            closeModal('book-modal');
+            resetCatalogFilters(false);
+            catalogState.attr = attrKey;
+            catalogState.readiness = 'ready';
+            document.getElementById('filter-attr').value = attrKey;
+            document.getElementById('filter-readiness').value = 'ready';
+            switchTab('catalogo');
+            renderCatalog();
+        }
+
+        // =========================================================
+        // NAVEGAÇÃO & HEADER
+        // =========================================================
+        function updateHeaderStats() {
+            const unreadCount = allBooks.filter(b => !readIdSet.has(b.id)).length;
+            const readCount = allBooks.filter(b => readIdSet.has(b.id)).length;
+            const stats = computeRPGStats();
+            document.getElementById('header-level-pill').textContent = `Nível ${stats.level} · ${stats.cls.title}`;
+            document.getElementById('stat-unread').textContent = `${unreadCount} Não Lidos`;
+            document.getElementById('stat-read').textContent = `${readCount} Lidos`;
+        }
+
+        function switchTab(tab) {
+            currentTab = tab;
+            const tabs = ['rpg', 'decisor', 'catalogo', 'combos', 'trilhas', 'lidos', 'manual'];
+            tabs.forEach(t => {
+                const sec = document.getElementById(`tab-${t}`);
+                const btn = document.getElementById(`tab-btn-${t}`);
+                if (sec) sec.classList.toggle('hidden', t !== tab);
+                if (btn) {
+                    if (t === tab) {
+                        btn.classList.add('bg-amber-500', 'text-slate-950');
+                        btn.classList.remove('t-muted');
+                        btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                    } else {
+                        btn.classList.remove('bg-amber-500', 'text-slate-950');
+                        btn.classList.add('t-muted');
+                    }
+                }
+            });
+
+            if (tab === 'rpg') renderRPG();
+            if (tab === 'decisor') renderDecisor();
+            if (tab === 'catalogo') renderCatalog();
+            if (tab === 'combos') renderComboResult();
+            if (tab === 'trilhas') renderTrailViewer();
+            if (tab === 'lidos') renderReadBooks();
+        }
+
+        function refreshAllViews() {
+            updateHeaderStats();
+            if (currentTab === 'rpg') renderRPG();
+            if (currentTab === 'decisor') renderDecisor();
+            if (currentTab === 'catalogo') renderCatalog();
+            if (currentTab === 'combos') renderComboResult();
+            if (currentTab === 'trilhas') renderTrailViewer();
+            if (currentTab === 'lidos') renderReadBooks();
+        }
+
+        function toggleBookRead(bookId, event) {
+            if (event) event.stopPropagation();
+            const book = allBooks.find(b => b.id === bookId);
+            if (!book) return;
+
+            const prevLevel = computeRPGStats().level;
+            const rewards = calcBookRewards(book);
+
+            if (readIdSet.has(bookId)) {
+                readIdSet.delete(bookId);
+                showToast(`"${book.title}" voltou para Não Lidos.`, 'info');
+            } else {
+                readIdSet.add(bookId);
+                const newLevel = computeRPGStats().level;
+                if (newLevel > prevLevel) {
+                    showToast(`🎉 LEVEL UP! Nível ${newLevel} alcançado com "${book.title}" (+${rewards.xp} XP)!`, 'levelup');
+                } else {
+                    showToast(`✅ "${book.title}" concluído! +${rewards.xp} XP ganhos.`, 'success');
+                }
+            }
+
+            saveStateToLocal();
+            refreshAllViews();
+
+            const modal = document.getElementById('book-modal');
+            if (modal && !modal.classList.contains('hidden')) {
+                openBookModal(bookId);
+            }
+        }
+
+        // =========================================================
+        // CARD REUTILIZÁVEL DE LIVRO
+        // =========================================================
+        function buildBookCardHTML(book, extraNote = '', attrTotals = null) {
+            const meta = LEVEL_META[book.level] || LEVEL_META[1];
+            const rewards = calcBookRewards(book);
+            const a1 = ATTR_MAP[book.attr1];
+            const a2 = book.attr2 ? ATTR_MAP[book.attr2] : null;
+            const isRead = readIdSet.has(book.id);
+            const sizeLabel = book.size === 'curto' ? 'Curto' : (book.size === 'medio' ? 'Médio' : 'Calhamaço');
+            const readiness = !isRead ? calcBookReadiness(book, attrTotals) : null;
+
+            return `
+                <article onclick="openBookModal('${book.id}')" class="t-card ${meta.borderClass} rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3 hover:border-amber-500/50 transition-all cursor-pointer">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${meta.badgeClass}">${meta.short}</span>
+                            <span class="text-xs font-bold t-gold">+${rewards.xp} XP · ~${book.pages}p</span>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-base font-bold t-text leading-snug">
+                                ${book.priority && !isRead ? '<span class="t-gold">⭐</span> ' : ''}${book.title}
+                            </h3>
+                            <p class="text-[11px] font-bold uppercase tracking-wider t-muted mt-0.5">${book.author}</p>
+                        </div>
+                        <p class="text-xs t-muted leading-relaxed line-clamp-2">${book.summary}</p>
+                        ${extraNote ? `<div class="text-[11px] t-emerald font-medium pt-1">${extraNote}</div>` : ''}
+                    </div>
+
+                    <div class="space-y-2.5 pt-2 border-t t-border">
+                        <div class="flex flex-wrap items-center justify-between gap-1.5">
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-lg t-cyan-bg border">${a1.icon} ${a1.short}</span>
+                                ${a2 ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-lg t-elevated t-muted">${a2.icon} ${a2.short}</span>` : ''}
+                            </div>
+                            ${readiness ? `<span title="Requisito recomendado: ${readiness.required} pts em ${a1.label} (você tem ${readiness.current})" class="text-[10px] font-bold px-2 py-0.5 rounded-full ${readiness.badgeClass}">${readiness.shortLabel}</span>` : ''}
+                        </div>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[11px] t-muted truncate">${sizeLabel} · ${book.vibe}</span>
+                            <button type="button" onclick="toggleBookRead('${book.id}', event)" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition-all cursor-pointer shrink-0 ${
+                                isRead ? 't-rose-bg border hover:opacity-85' : 't-emerald-bg border hover:opacity-85'
+                            }">
+                                ${isRead ? '↩ Desmarcar' : `✓ Lido (+${rewards.xp} XP)`}
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        // =========================================================
+        // ABA 2: DECISOR RÁPIDO
+        // =========================================================
+        function initDecisorListeners() {
+            document.querySelectorAll('.decisor-energy-btn').forEach(btn => {
+                btn.addEventListener('click', () => { decisorState.energy = btn.dataset.value; decisorState.seed = 0; syncDecisorButtons(); renderDecisor(); });
+            });
+            document.querySelectorAll('.decisor-vibe-btn').forEach(btn => {
+                btn.addEventListener('click', () => { decisorState.vibe = btn.dataset.value; decisorState.seed = 0; syncDecisorButtons(); renderDecisor(); });
+            });
+            document.querySelectorAll('.decisor-size-btn').forEach(btn => {
+                btn.addEventListener('click', () => { decisorState.size = btn.dataset.value; decisorState.seed = 0; syncDecisorButtons(); renderDecisor(); });
+            });
+            syncDecisorButtons();
+        }
+
+        function onDecisorAttrChange() {
+            decisorState.attr = document.getElementById('decisor-attr-select').value;
+            decisorState.seed = 0;
+            renderDecisor();
+        }
+
+        function syncDecisorButtons() {
+            const setActive = (selector, val) => {
+                document.querySelectorAll(selector).forEach(btn => {
+                    const active = btn.dataset.value === val;
+                    btn.className = btn.className.replace(/bg-amber-500 text-slate-950 border-amber-500|t-elevated t-text t-border/g, '').trim();
+                    if (active) btn.classList.add('bg-amber-500', 'text-slate-950', 'border-amber-500');
+                    else btn.classList.add('t-elevated', 't-text', 't-border');
+                });
+            };
+            setActive('.decisor-energy-btn', decisorState.energy);
+            setActive('.decisor-vibe-btn', decisorState.vibe);
+            setActive('.decisor-size-btn', decisorState.size);
+        }
+
+        function shuffleDecisorResults() {
+            decisorState.seed += 3;
+            renderDecisor();
+        }
+
+        function renderDecisor() {
+            const unread = allBooks.filter(b => !readIdSet.has(b.id));
+            const { attrTotals } = computeRPGStats();
+            const allowedLevels = {
+                cansado: [1],
+                normal: [1, 2],
+                descansado: [2, 4],
+                rapido: [3, 1]
+            }[decisorState.energy] || [1, 2];
+
+            const vibeMap = {
+                aventura: ['Aventura'],
+                fantasia_scifi: ['Fantasia', 'Ficção Científica'],
+                misterio: ['Mistério & Suspense'],
+                drama: ['Drama Histórico', 'Clássico & Poesia'],
+                humor: ['Humor & Sátira'],
+                filosofia: ['Filosofia & Ideias', 'Contos & Teatro']
+            };
+
+            let pool = unread.filter(b => {
+                if (!allowedLevels.includes(b.level)) return false;
+                if (decisorState.vibe !== 'qualquer' && !(vibeMap[decisorState.vibe] || []).includes(b.vibe)) return false;
+                if (decisorState.size !== 'qualquer' && b.size !== decisorState.size) return false;
+                if (decisorState.attr !== 'qualquer' && b.attr1 !== decisorState.attr && b.attr2 !== decisorState.attr) return false;
+                return true;
+            });
+
+            const allowedReadiness = decisorState.energy === 'descansado' ? ['ready', 'challenge'] : ['ready'];
+            const readyPool = pool.filter(b => allowedReadiness.includes(calcBookReadiness(b, attrTotals).status));
+            if (readyPool.length > 0) pool = readyPool;
+
+            let fallbackUsed = false;
+            if (pool.length === 0) {
+                fallbackUsed = true;
+                pool = unread.filter(b => allowedLevels.includes(b.level));
+            }
+
+            pool.sort((a, b) => {
+                const ra = calcBookReadiness(a, attrTotals).rankOrder;
+                const rb = calcBookReadiness(b, attrTotals).rankOrder;
+                return (ra - rb) || (b.priority - a.priority) || (a.level - b.level) || (a.pages - b.pages);
+            });
+
+            const start = pool.length > 0 ? decisorState.seed % pool.length : 0;
+            const picks = [];
+            for (let i = 0; i < Math.min(3, pool.length); i++) {
+                picks.push(pool[(start + i) % pool.length]);
+            }
+
+            document.getElementById('decisor-match-count').textContent = `${pool.length} opções compatíveis`;
+            document.getElementById('decisor-subtitle').textContent = fallbackUsed
+                ? 'Nenhum livro bateu com todos os filtros juntos — mostrando as melhores opções para sua energia atual.'
+                : 'Priorizando livros compatíveis com sua energia, clima e Prontidão RPG atual.';
+
+            document.getElementById('decisor-results').innerHTML = picks.map(b => buildBookCardHTML(b, `🎯 Ideal para: ${LEVEL_META[b.level].when}`, attrTotals)).join('');
+        }
+
+        // =========================================================
+        // ABA 3: CATÁLOGO (FILTROS + ORDENAR POR)
+        // =========================================================
+        function initCatalogListeners() {
+            const search = document.getElementById('catalog-search');
+            if (search) {
+                search.addEventListener('input', (e) => { catalogState.search = e.target.value.trim().toLowerCase(); renderCatalog(); });
+            }
+            syncLevelButtons();
+        }
+
+        function setLevelFilter(lvl) { catalogState.level = lvl; syncLevelButtons(); renderCatalog(); }
+        function syncLevelButtons() {
+            document.querySelectorAll('.level-filter-btn').forEach(btn => {
+                const active = String(btn.dataset.level) === String(catalogState.level);
+                btn.classList.toggle('ring-2', active);
+                btn.classList.toggle('ring-amber-400', active);
+            });
+        }
+
+        function togglePriorityFilter() {
+            catalogState.priorityOnly = !catalogState.priorityOnly;
+            const btn = document.getElementById('filter-priority-btn');
+            btn.classList.toggle('bg-amber-500', catalogState.priorityOnly);
+            btn.classList.toggle('text-slate-950', catalogState.priorityOnly);
+            renderCatalog();
+        }
+
+        function onSelectFilterChange() {
+            catalogState.readiness = document.getElementById('filter-readiness').value;
+            catalogState.attr = document.getElementById('filter-attr').value;
+            catalogState.vibe = document.getElementById('filter-vibe').value;
+            catalogState.size = document.getElementById('filter-size').value;
+            catalogState.author = document.getElementById('filter-author').value;
+            renderCatalog();
+        }
+
+        function onSortChange() {
+            catalogState.sort = document.getElementById('catalog-sort').value;
+            renderCatalog();
+        }
+
+        function resetCatalogFilters(shouldRender = true) {
+            catalogState = { search: '', level: 'all', vibe: 'all', size: 'all', author: 'all', attr: 'all', readiness: 'all', priorityOnly: false, sort: catalogState.sort };
+            document.getElementById('catalog-search').value = '';
+            document.getElementById('filter-readiness').value = 'all';
+            document.getElementById('filter-attr').value = 'all';
+            document.getElementById('filter-vibe').value = 'all';
+            document.getElementById('filter-size').value = 'all';
+            document.getElementById('filter-author').value = 'all';
+            const pBtn = document.getElementById('filter-priority-btn');
+            pBtn.classList.remove('bg-amber-500', 'text-slate-950');
+            syncLevelButtons();
+            if (shouldRender) renderCatalog();
+        }
+
+        function renderCatalog() {
+            const unread = allBooks.filter(b => !readIdSet.has(b.id));
+            const { attrTotals } = computeRPGStats();
+
+            let filtered = unread.filter(b => {
+                if (catalogState.priorityOnly && !b.priority) return false;
+                if (catalogState.level !== 'all' && b.level !== Number(catalogState.level)) return false;
+                if (catalogState.vibe !== 'all' && b.vibe !== catalogState.vibe) return false;
+                if (catalogState.size !== 'all' && b.size !== catalogState.size) return false;
+                if (catalogState.attr !== 'all' && b.attr1 !== catalogState.attr && b.attr2 !== catalogState.attr) return false;
+                if (catalogState.readiness !== 'all' && calcBookReadiness(b, attrTotals).status !== catalogState.readiness) return false;
+                if (catalogState.author !== 'all') {
+                    const q = catalogState.author.toLowerCase();
+                    if (!b.author.toLowerCase().includes(q) && !b.collection.toLowerCase().includes(q) && !b.title.toLowerCase().includes(q)) return false;
+                }
+                if (catalogState.search) {
+                    const hay = `${b.title} ${b.author} ${b.summary} ${b.collection} ${b.vibe}`.toLowerCase();
+                    if (!hay.includes(catalogState.search)) return false;
+                }
+                return true;
+            });
+
+            const sorters = {
+                default: (a, b) => (b.priority - a.priority) || (a.level - b.level) || (a.pages - b.pages),
+                readiness_asc: (a, b) => {
+                    const ra = calcBookReadiness(a, attrTotals);
+                    const rb = calcBookReadiness(b, attrTotals);
+                    return (ra.rankOrder - rb.rankOrder) || (rb.pct - ra.pct) || (b.priority - a.priority) || (a.pages - b.pages);
+                },
+                req_asc: (a, b) => (calcBookReadiness(a, attrTotals).required - calcBookReadiness(b, attrTotals).required) || (a.pages - b.pages),
+                req_desc: (a, b) => (calcBookReadiness(b, attrTotals).required - calcBookReadiness(a, attrTotals).required) || (b.pages - a.pages),
+                xp_desc: (a, b) => calcBookRewards(b).xp - calcBookRewards(a).xp,
+                pages_asc: (a, b) => a.pages - b.pages,
+                pages_desc: (a, b) => b.pages - a.pages,
+                level_asc: (a, b) => (a.level - b.level) || (a.pages - b.pages),
+                level_desc: (a, b) => (b.level - a.level) || (b.pages - a.pages),
+                title_asc: (a, b) => a.title.localeCompare(b.title, 'pt-BR'),
+                author_asc: (a, b) => a.author.localeCompare(b.author, 'pt-BR')
+            };
+            filtered.sort(sorters[catalogState.sort] || sorters.default);
+
+            document.getElementById('catalog-count').textContent = `Mostrando ${filtered.length} de ${unread.length} livros não lidos`;
+            const grid = document.getElementById('catalog-grid');
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full t-card rounded-2xl p-8 text-center t-muted text-sm">Nenhum livro encontrado com esses filtros. Clique em "Limpar filtros".</div>`;
+                return;
+            }
+            grid.innerHTML = filtered.map(b => buildBookCardHTML(b, '', attrTotals)).join('');
+        }
+
+        // =========================================================
+        // ABA 4: COMBOS SIMULTÂNEOS
+        // =========================================================
+        function renderComboDropdown() {
+            const input = document.getElementById('combo-search-input');
+            const dd = document.getElementById('combo-dropdown');
+            const q = (input.value || '').trim().toLowerCase();
+            const unread = allBooks.filter(b => !readIdSet.has(b.id));
+            const matches = unread.filter(b => `${b.title} ${b.author}`.toLowerCase().includes(q)).slice(0, 12);
+
+            if (matches.length === 0) { dd.classList.add('hidden'); return; }
+            dd.innerHTML = matches.map(b => `
+                <button type="button" onclick="selectComboMain('${b.id}')" class="w-full text-left px-4 py-2.5 hover:bg-amber-500/15 border-b t-border last:border-b-0 flex items-center justify-between gap-2 cursor-pointer">
+                    <div>
+                        <div class="text-sm font-bold t-text">${b.title}</div>
+                        <div class="text-[11px] t-muted">${b.author} · ${LEVEL_META[b.level].short}</div>
+                    </div>
+                    <span class="text-xs font-bold t-gold">~${b.pages}p</span>
+                </button>
+            `).join('');
+            dd.classList.remove('hidden');
+        }
+
+        document.addEventListener('click', (e) => {
+            const dd = document.getElementById('combo-dropdown');
+            const inp = document.getElementById('combo-search-input');
+            if (dd && inp && !dd.contains(e.target) && e.target !== inp) dd.classList.add('hidden');
+        });
+
+        function selectComboMain(bookId) {
+            comboMainBookId = bookId;
+            comboShuffleOffset = 0;
+            const book = allBooks.find(b => b.id === bookId);
+            if (book) document.getElementById('combo-search-input').value = book.title;
+            document.getElementById('combo-dropdown').classList.add('hidden');
+            renderComboResult();
+        }
+
+        function selectComboMainByTitle(title) {
+            const found = allBooks.find(b => b.title.toLowerCase().includes(title.toLowerCase()));
+            if (found) selectComboMain(found.id);
+        }
+
+        function jumpToComboWithBook(bookId) {
+            closeModal('book-modal');
+            switchTab('combos');
+            selectComboMain(bookId);
+        }
+
+        function renderComboResult() {
+            const area = document.getElementById('combo-result-area');
+            const { attrTotals } = computeRPGStats();
+            let main = allBooks.find(b => b.id === comboMainBookId);
+            if (!main) main = allBooks.find(b => !readIdSet.has(b.id));
+            if (!main) { area.innerHTML = ''; return; }
+
+            const unread = allBooks.filter(b => !readIdSet.has(b.id) && b.id !== main.id && b.author !== main.author);
+            let candidates = unread.filter(b => {
+                if (main.level === 3) return (b.level === 1 || b.level === 2) && b.vibe !== 'Filosofia & Ideias';
+                if (main.level === 4 || main.level === 2) return (b.level === 3 || (b.level === 1 && b.pages <= 260)) && b.attr1 !== main.attr1;
+                return b.level === 3 && b.attr1 !== main.attr1;
+            });
+            if (candidates.length < 3) candidates = unread.filter(b => b.vibe !== main.vibe);
+
+            const start = candidates.length ? comboShuffleOffset % candidates.length : 0;
+            const pairs = [];
+            for (let i = 0; i < Math.min(3, candidates.length); i++) pairs.push(candidates[(start + i) % candidates.length]);
+
+            area.innerHTML = `
+                <div class="t-card rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-l-4 border-l-amber-500">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider t-gold">Livro Principal Selecionado</span>
+                        <h3 class="font-serif text-lg font-bold t-text">${main.title} <span class="text-xs font-sans font-normal t-muted">(${main.author})</span></h3>
+                        <p class="text-xs t-muted mt-0.5">${LEVEL_META[main.level].name} · ${main.vibe} · ~${main.pages} páginas</p>
+                    </div>
+                    <button onclick="comboShuffleOffset += 3; renderComboResult();" class="px-4 py-2.5 rounded-xl t-elevated hover:opacity-85 text-xs font-bold t-cyan cursor-pointer shrink-0">
+                        🔄 Sortear novos pares
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    ${pairs.map(p => {
+                        const why = p.level === 3
+                            ? `⚖️ Contraste ideal: leia 10 min de "${p.title}" com mente fresca e deixe "${main.title}" para relaxar.`
+                            : `⚖️ Respiro leve: "${p.title}" usa outro ritmo e evita cansaço mental durante "${main.title}".`;
+                        return buildBookCardHTML(p, why, attrTotals);
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        // =========================================================
+        // ABA 5: MAPA DE TRILHAS
+        // =========================================================
+        const TRAILS = [
+            {
+                id: 'russos', name: '❄️ Clássicos Russos',
+                desc: 'Suba o fôlego gradualmente até encarar os monumentos de Dostoiévski e Tolstói sem travar.',
+                stages: [
+                    { label: 'Estágio 1 · Aquecimento', ids: ['u3', 'u77'] },
+                    { label: 'Estágio 2 · Imersão', ids: ['u2', 'u9'] },
+                    { label: 'Estágio 3 · Profundidade', ids: ['u4', 'u5'] },
+                    { label: 'Estágio 4 · Chefões Finais', ids: ['u1', 'u19'] }
+                ]
+            },
+            {
+                id: 'tolkien', name: '💍 Terra-Média (Tolkien)',
+                desc: 'A ordem ideal para mergulhar no legendarium sem esbarrar cedo demais no tom bíblico d\'O Silmarillion.',
+                stages: [
+                    { label: 'Estágio 1 · Porta de Entrada', ids: ['u38'] },
+                    { label: 'Estágio 2 · A Grande Trilogia', ids: ['u39', 'u40', 'u41'] },
+                    { label: 'Estágio 3 · Mitologia', ids: ['u42'] },
+                    { label: 'Estágio 4 · Grandes Contos', ids: ['u43', 'u44', 'u45'] }
+                ]
+            },
+            {
+                id: 'duna', name: '🏜️ Saga Duna',
+                desc: 'Da aventura política de Arrakis até os volumes mais filosóficos e complexos.',
+                stages: [
+                    { label: 'Estágio 1 · O Clássico', ids: ['u46'] },
+                    { label: 'Estágio 2 · Trilogia Inicial', ids: ['u47', 'u48'] },
+                    { label: 'Estágio 3 · Virada Filosófica', ids: ['u49'] },
+                    { label: 'Estágio 4 · Era Final', ids: ['u50', 'u51'] }
+                ]
+            },
+            {
+                id: 'aventura', name: '🧭 Aventura & Júlio Verne',
+                desc: 'Ritmo acelerado e capítulos curtos para manter o hábito vivo o ano inteiro.',
+                stages: [
+                    { label: 'Estágio 1 · Leveza Total', ids: ['u24', 'u37', 'u35'] },
+                    { label: 'Estágio 2 · Expedições', ids: ['u36', 'u33', 'u34'] },
+                    { label: 'Estágio 3 · Épicos', ids: ['u26', 'u32', 'u8'] },
+                    { label: 'Estágio 4 · Monumentos', ids: ['u29', 'u18'] }
+                ]
+            },
+            {
+                id: 'filosofia', name: '💡 Filosofia & Estratégia',
+                desc: 'Livros de ideias para ler em doses diárias e combinar com ficção.',
+                stages: [
+                    { label: 'Estágio 1 · Curtos e Diretos', ids: ['u86', 'u56', 'u76'] },
+                    { label: 'Estágio 2 · Ficção Filosófica', ids: ['u73', 'u69', 'u84', 'u85'] },
+                    { label: 'Estágio 3 · Sistemas & Risco', ids: ['u80', 'u81', 'u79'] },
+                    { label: 'Estágio 4 · Estratégia Profunda', ids: ['u30', 'u31', 'u72'] }
+                ]
+            },
+            {
+                id: 'epicos', name: '🎭 Teatro & Poemas Épicos',
+                desc: 'Shakespeare, Dante e Homero organizados do mais acessível ao mais contemplativo.',
+                stages: [
+                    { label: 'Estágio 1 · Shakespeare Ágil', ids: ['u62', 'u65', 'u59'] },
+                    { label: 'Estágio 2 · Grandes Tragédias', ids: ['u63', 'u64', 'u60'] },
+                    { label: 'Estágio 3 · Épicos em Doses', ids: ['u6', 'u66'] },
+                    { label: 'Estágio 4 · A Divina Comédia', ids: ['u88', 'u89', 'u90'] }
+                ]
+            }
+        ];
+
+        function renderTrailsSelector() {
+            document.getElementById('trails-selector').innerHTML = TRAILS.map(t => `
+                <button onclick="activeTrailId='${t.id}'; renderTrailsSelector(); renderTrailViewer();" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                    activeTrailId === t.id ? 'bg-amber-500 text-slate-950' : 't-elevated t-text hover:opacity-85'
+                }">${t.name}</button>
+            `).join('');
+        }
+
+        function renderTrailViewer() {
+            const trail = TRAILS.find(t => t.id === activeTrailId) || TRAILS[0];
+            const viewer = document.getElementById('trail-viewer');
+            const { attrTotals } = computeRPGStats();
+            viewer.innerHTML = `
+                <div class="t-card rounded-2xl p-5">
+                    <h3 class="font-serif text-lg font-bold t-text">${trail.name}</h3>
+                    <p class="text-xs sm:text-sm t-muted mt-1">${trail.desc}</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    ${trail.stages.map(st => `
+                        <div class="t-card rounded-2xl p-4 space-y-3">
+                            <div class="text-xs font-bold uppercase tracking-wider t-cyan">${st.label}</div>
+                            <div class="space-y-2">
+                                ${st.ids.map(id => {
+                                    const b = allBooks.find(x => x.id === id);
+                                    if (!b) return '';
+                                    const done = readIdSet.has(b.id);
+                                    const xp = calcBookRewards(b).xp;
+                                    const readiness = !done ? calcBookReadiness(b, attrTotals) : null;
+                                    return `
+                                        <button onclick="openBookModal('${b.id}')" class="w-full text-left p-3 rounded-xl border transition-all cursor-pointer ${
+                                            done ? 't-emerald-bg' : 't-elevated hover:border-amber-500/50'
+                                        }">
+                                            <div class="flex items-center justify-between gap-2">
+                                                <span class="font-serif text-xs font-bold t-text">${done ? '✓ ' : `${readiness.icon} `}${b.title}</span>
+                                                <span class="text-[10px] font-bold t-gold shrink-0">+${xp}</span>
+                                            </div>
+                                            <div class="text-[10px] t-muted mt-0.5">${LEVEL_META[b.level].short} · ~${b.pages}p${readiness && readiness.required > 0 ? ` · Req. ${readiness.required} pts` : ''}</div>
+                                        </button>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        // =========================================================
+        // ABA 6: JÁ LIDOS
+        // =========================================================
+        function renderReadBooks() {
+            const readBooks = allBooks.filter(b => readIdSet.has(b.id));
+            document.getElementById('read-total-badge').textContent = readBooks.length;
+            document.getElementById('read-grid').innerHTML = readBooks.map(b => buildBookCardHTML(b)).join('');
+        }
+
+        // =========================================================
+        // ABA 7: DIAGNÓSTICO "TRAVOU NA LEITURA?"
+        // =========================================================
+        const DIAGNOSTICS = [
+            {
+                id: 'linguagem', label: '🧱 Linguagem pesada / arcaica',
+                rule: 'Regra das 50 páginas + Redução de ritmo',
+                steps: [
+                    'Leia em voz baixa ou desacelere para 10 páginas por sessão até calibrar o ouvido.',
+                    'Mova o livro para um horário de mente descansada (manhã ou fim de semana).',
+                    'Pareie com um livro Nível 1 leve à noite para não associar leitura a cansaço.'
+                ]
+            },
+            {
+                id: 'cansaco', label: '😴 Estou exausto e dá sono',
+                rule: 'Alinhe o livro ao seu nível de energia',
+                steps: [
+                    'Não tente vencer o sono com livros Nível 3 ou Nível 4.',
+                    'Troque para um Nível 1 (Júlio Verne, Tom Sawyer, Verissimo) nos dias puxados.',
+                    'Use o Piso Mínimo: 5 páginas bastam para manter a corrente viva.'
+                ]
+            },
+            {
+                id: 'nao_engrenou', label: '⏳ História ainda não engrenou',
+                rule: 'Calibragem de 50 páginas ou Estacionar sem culpa',
+                steps: [
+                    'Se for Nível 2 (Dickens, Duna, Tolkien), dê até a página 60–80 para o mundo se abrir.',
+                    'Passou disso e abrir o livro parece obrigação? Estacione sem culpa e volte em outro momento.',
+                    'Pegue um livro curto (≤200p) para recuperar a sensação rápida de conclusão.'
+                ]
+            },
+            {
+                id: 'personagens', label: '👥 Muitos personagens / nomes difíceis',
+                rule: 'Mapa rápido no marcador de página',
+                steps: [
+                    'Anote em um papelzinho (usado como marcador) o nome e 3 palavras sobre cada personagem.',
+                    'Nos russos, lembre que apelidos e patronímicos se referem à mesma pessoa.',
+                    'Evite ler outro romance longo em paralelo enquanto estiver nessa imersão.'
+                ]
+            },
+            {
+                id: 'calhamaco', label: '🏔️ Intimidado pelo tamanho do livro',
+                rule: 'Fatie o elefante em metas semanais',
+                steps: [
+                    'Abra a Calculadora de Prazo no card do livro e veja quantos dias leva com 20 páginas/dia.',
+                    'Olhe apenas para o próximo capítulo, nunca para o total de páginas restantes.',
+                    'Se for episódico (Dom Quixote, Odisseia), trate como Nível 3: 1 capítulo por dia.'
+                ]
+            },
+            {
+                id: 'ressaca', label: '🌀 Ressaca literária pós-livro incrível',
+                rule: 'Troque radicalmente de gênero',
+                steps: [
+                    'Não pegue outro livro parecido esperando a mesma sensação — a comparação gera atrito.',
+                    'Mude o eixo completamente (ex: saiu de um drama épico? Vá para humor, mistério ou contos).',
+                    'Um livro curto de Verissimo, Camus ou Stevenson limpa o paladar em 2 dias.'
+                ]
+            }
+        ];
+
+        function renderDiagnosticButtons() {
+            document.getElementById('diagnostic-buttons').innerHTML = DIAGNOSTICS.map(d => `
+                <button onclick="showDiagnostic('${d.id}')" class="text-left px-4 py-3 rounded-xl t-elevated hover:border-amber-500/60 text-xs sm:text-sm font-semibold t-text transition-all cursor-pointer">
+                    ${d.label}
+                </button>
+            `).join('');
+        }
+
+        function showDiagnostic(id) {
+            const d = DIAGNOSTICS.find(x => x.id === id);
+            if (!d) return;
+            const panel = document.getElementById('diagnostic-panel');
+            panel.classList.remove('hidden');
+            panel.innerHTML = `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <h4 class="font-serif text-base sm:text-lg font-bold t-text">${d.label}</h4>
+                    <span class="text-xs font-bold px-3 py-1 rounded-full t-gold-bg border self-start">${d.rule}</span>
+                </div>
+                <ol class="list-decimal pl-5 space-y-2 text-xs sm:text-sm t-muted leading-relaxed">
+                    ${d.steps.map(s => `<li>${s}</li>`).join('')}
+                </ol>
+                <button onclick="resetCatalogFilters(false); setLevelFilter(1); switchTab('catalogo');" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold cursor-pointer">
+                    Ver livros de respiro (Nível 1) no Catálogo →
+                </button>
+            `;
+        }
+
+        // =========================================================
+        // MODAL DE DETALHES DO LIVRO
+        // =========================================================
+        function openBookModal(bookId) {
+            const book = allBooks.find(b => b.id === bookId);
+            if (!book) return;
+            const meta = LEVEL_META[book.level] || LEVEL_META[1];
+            const rewards = calcBookRewards(book);
+            const a1 = ATTR_MAP[book.attr1];
+            const a2 = book.attr2 ? ATTR_MAP[book.attr2] : null;
+            const isRead = readIdSet.has(book.id);
+            const readiness = calcBookReadiness(book);
+            const barColor = readiness.status === 'ready'
+                ? 'from-emerald-400 to-teal-400'
+                : (readiness.status === 'challenge' ? 'from-amber-400 to-yellow-400' : 'from-rose-500 to-amber-500');
+
+            document.getElementById('book-modal-content').innerHTML = `
+                <div class="space-y-4">
+                    <div class="pr-8">
+                        <div class="flex flex-wrap items-center gap-2 mb-2">
+                            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${meta.badgeClass}">${meta.name}</span>
+                            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full t-elevated t-muted">${book.collection}</span>
+                            ${isRead ? '<span class="text-xs font-bold px-2.5 py-0.5 rounded-full t-emerald-bg border">✓ Já Lido</span>' : `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${readiness.badgeClass}">${readiness.icon} ${readiness.label}</span>`}
+                        </div>
+                        <h3 class="font-serif text-xl sm:text-2xl font-bold t-text">${book.title}</h3>
+                        <p class="text-xs sm:text-sm font-semibold t-muted mt-0.5">${book.author} · ~${book.pages} páginas · ${book.vibe}</p>
+                    </div>
+
+                    ${!isRead ? `
+                    <div class="t-elevated rounded-xl p-4 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-bold uppercase tracking-wider t-cyan">🎯 Prontidão RPG</span>
+                            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${readiness.badgeClass}">${readiness.icon} ${readiness.label}</span>
+                        </div>
+                        <div class="flex items-center justify-between text-xs gap-2">
+                            <span class="t-muted">Requisito em <strong class="t-text">${a1.icon} ${a1.label}</strong></span>
+                            <span class="font-bold t-text shrink-0">${readiness.required === 0 ? 'Livre (0 pts)' : `${readiness.current} / ${readiness.required} pts (${readiness.pct}%)`}</span>
+                        </div>
+                        <div class="w-full h-2.5 rounded-full t-card overflow-hidden">
+                            <div class="h-full rounded-full bg-gradient-to-r ${barColor} transition-all duration-300" style="width:${readiness.pct}%"></div>
+                        </div>
+                        <p class="text-[11px] t-muted leading-relaxed">
+                            ${readiness.status === 'ready'
+                                ? (readiness.required === 0
+                                    ? 'Leitura de baixo atrito — liberada a qualquer momento para ganhar fôlego e upar seus atributos.'
+                                    : `Você já superou o nível recomendado em ${a1.label}. Ótimo momento para encarar esta obra!`)
+                                : (readiness.status === 'challenge'
+                                    ? `Faltam apenas ${readiness.missing} pts em ${a1.label}. Já dá para encarar como um bom desafio em dias descansados.`
+                                    : `Recomendado upar mais ${readiness.missing} pts em ${a1.label} antes para reduzir o atrito (mas você é livre para ler quando quiser).`)}
+                        </p>
+                        ${readiness.status !== 'ready' ? `
+                        <button type="button" onclick="jumpToUpAttr('${a1.key}')" class="text-xs font-bold t-gold hover:underline cursor-pointer">
+                            ⚡ Ver livros prontos para upar ${a1.short} →
+                        </button>` : ''}
+                    </div>
+                    ` : ''}
+
+                    <div class="t-elevated rounded-xl p-4 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider t-gold">⚔️ Recompensa RPG</span>
+                            <span class="text-sm font-bold t-gold">+${rewards.xp} XP</span>
+                        </div>
+                        <div class="text-[11px] t-muted font-mono t-card px-2.5 py-1.5 rounded-lg break-words">
+                            ${rewards.formulaText}
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs font-semibold px-2.5 py-1 rounded-lg t-cyan-bg border">${a1.icon} +${rewards.points[book.attr1]} ${a1.label}</span>
+                            ${a2 ? `<span class="text-xs font-semibold px-2.5 py-1 rounded-lg t-card t-text">${a2.icon} +${rewards.points[book.attr2]} ${a2.label}</span>` : ''}
+                        </div>
+                    </div>
+
+                    <div class="t-elevated rounded-xl p-4">
+                        <div class="text-xs font-bold uppercase t-muted mb-1">Resumo sem spoilers</div>
+                        <p class="text-sm t-text leading-relaxed">${book.summary}</p>
+                        ${book.order ? `<div class="mt-2 pt-2 border-t t-border text-xs"><strong class="t-gold">🧭 Ordem:</strong> <span class="t-text">${book.order}</span></div>` : ''}
+                    </div>
+
+                    <div class="t-elevated rounded-2xl p-4 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-serif text-sm font-bold t-cyan">⏱️ Calculadora de Prazo</h4>
+                            <span id="calc-pace-label" class="px-2.5 py-0.5 rounded-full bg-sky-500 text-slate-950 text-xs font-bold">25 pág/dia</span>
+                        </div>
+                        <input id="calc-slider" type="range" min="5" max="60" value="25" oninput="updatePaceCalculator(${book.pages})" class="w-full cursor-pointer">
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="setCalcPreset(10, ${book.pages})" class="px-2.5 py-1.5 rounded-lg t-card text-xs font-semibold t-text cursor-pointer">Piso: 10p</button>
+                            <button type="button" onclick="setCalcPreset(25, ${book.pages})" class="px-2.5 py-1.5 rounded-lg t-card text-xs font-semibold t-text cursor-pointer">Normal: 25p</button>
+                            <button type="button" onclick="setCalcPreset(45, ${book.pages})" class="px-2.5 py-1.5 rounded-lg t-card text-xs font-semibold t-text cursor-pointer">Embalado: 45p</button>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 text-center">
+                            <div class="t-card rounded-xl p-2"><div id="calc-days" class="font-serif text-base font-bold t-text">--</div><div class="text-[10px] t-muted">Dias</div></div>
+                            <div class="t-card rounded-xl p-2"><div id="calc-weeks" class="font-serif text-base font-bold t-text">--</div><div class="text-[10px] t-muted">Semanas</div></div>
+                            <div class="t-card rounded-xl p-2"><div id="calc-date" class="font-serif text-sm font-bold t-emerald">--</div><div class="text-[10px] t-muted">Término aprox.</div></div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pb-1">
+                        <button type="button" onclick="toggleBookRead('${book.id}')" class="py-3 px-4 rounded-xl font-bold text-sm transition-all cursor-pointer ${
+                            isRead ? 't-rose-bg border hover:opacity-85' : 'bg-emerald-500 hover:bg-emerald-400 text-slate-950'
+                        }">
+                            ${isRead ? '↩️ Desmarcar como Lido' : `✅ Marcar como Lido (+${rewards.xp} XP)`}
+                        </button>
+                        ${!isRead ? `<button type="button" onclick="jumpToComboWithBook('${book.id}')" class="py-3 px-4 rounded-xl t-cyan-bg border hover:opacity-85 font-bold text-sm cursor-pointer">⚖️ Montar Combo →</button>` : ''}
+                    </div>
+                </div>
+            `;
+            updatePaceCalculator(book.pages);
+            openModal('book-modal');
+        }
+
+        function setCalcPreset(pace, pages) { document.getElementById('calc-slider').value = pace; updatePaceCalculator(pages); }
+        function updatePaceCalculator(pages) {
+            const pace = Number(document.getElementById('calc-slider').value);
+            const days = Math.max(1, Math.ceil(pages / pace));
+            document.getElementById('calc-pace-label').textContent = `${pace} pág/dia`;
+            document.getElementById('calc-days').textContent = days;
+            document.getElementById('calc-weeks').textContent = (days / 7).toFixed(1).replace('.', ',');
+            document.getElementById('calc-date').textContent = formatFinishDate(days);
+        }
+
+        // =========================================================
+        // CADASTRO + SAVE GAME (.JSON) + KIT PWA ANDROID
+        // =========================================================
+        function openAddBookModal() { document.getElementById('add-book-form').reset(); openModal('add-book-modal'); }
+
+        function handleAddBook(e) {
+            e.preventDefault();
+            const status = document.getElementById('new-status').value;
+            const title = document.getElementById('new-title').value.trim();
+            const author = document.getElementById('new-author').value.trim();
+            const collection = document.getElementById('new-collection').value.trim() || 'Acervo Pessoal';
+            const pages = Number(document.getElementById('new-pages').value) || 200;
+            const level = Number(document.getElementById('new-level').value);
+            const vibe = document.getElementById('new-vibe').value;
+            const attr1 = document.getElementById('new-attr1').value;
+            const attr2 = document.getElementById('new-attr2').value || null;
+            const summary = document.getElementById('new-summary').value.trim();
+            const priority = document.getElementById('new-priority').checked;
+
+            const newBook = mkBook('custom_' + Date.now(), title, author, pages, level, vibe, collection, attr1, attr2, summary, { priority });
+            customBooks.push(newBook);
+            allBooks = [...DEFAULT_BOOKS, ...customBooks];
+            if (status === 'read') readIdSet.add(newBook.id);
+
+            saveStateToLocal();
+            closeModal('add-book-modal');
+            refreshAllViews();
+            showToast(`"${title}" salvo com sucesso!`);
+        }
+
+        function openBackupModal() { document.getElementById('reset-confirm-box').classList.add('hidden'); openModal('backup-modal'); }
+        function openPwaModal() { openModal('pwa-modal'); }
+
+        async function triggerNativeInstall() {
+            if (!deferredInstallPrompt) return;
+            deferredInstallPrompt.prompt();
+            const { outcome } = await deferredInstallPrompt.userChoice;
+            if (outcome === 'accepted') {
+                showToast('🎉 App instalado na tela inicial!', 'levelup');
+                closeModal('pwa-modal');
+            }
+            deferredInstallPrompt = null;
+        }
+
+        function triggerTextDownload(filename, content, mime) {
+            const blob = new Blob([content], { type: mime });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function downloadPwaFile(which) {
+            if (which === 'manifest') {
+                const manifest = {
+                    name: 'Guia da Minha Estante — A Arte de Ler',
+                    short_name: 'Minha Estante',
+                    description: 'Biblioteca pessoal com sistema RPG, gráfico de radar, decisor rápido e trilhas de leitura.',
+                    start_url: './index.html',
+                    display: 'standalone',
+                    orientation: 'portrait',
+                    background_color: '#0f1117',
+                    theme_color: '#0f1117',
+                    lang: 'pt-BR',
+                    icons: [
+                        { src: './icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any maskable' }
+                    ]
+                };
+                triggerTextDownload('manifest.json', JSON.stringify(manifest, null, 2), 'application/json');
+                showToast('manifest.json baixado!');
+            } else if (which === 'sw') {
+                const swCode = [
+                    "const CACHE_NAME = 'estante-rpg-v1';",
+                    "const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];",
+                    "",
+                    "self.addEventListener('install', (event) => {",
+                    "  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)));",
+                    "  self.skipWaiting();",
+                    "});",
+                    "",
+                    "self.addEventListener('activate', (event) => {",
+                    "  event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))));",
+                    "  self.clients.claim();",
+                    "});",
+                    "",
+                    "self.addEventListener('fetch', (event) => {",
+                    "  if (event.request.method !== 'GET') return;",
+                    "  event.respondWith(",
+                    "    caches.match(event.request).then((cached) => {",
+                    "      const networkFetch = fetch(event.request).then((resp) => {",
+                    "        if (resp && (resp.status === 200 || resp.type === 'opaque')) {",
+                    "          const copy = resp.clone();",
+                    "          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));",
+                    "        }",
+                    "        return resp;",
+                    "      }).catch(() => cached);",
+                    "      return cached || networkFetch;",
+                    "    })",
+                    "  );",
+                    "});"
+                ].join('\n');
+                triggerTextDownload('sw.js', swCode, 'application/javascript');
+                showToast('sw.js baixado!');
+            } else if (which === 'icon') {
+                const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#0f1117"/>
+  <rect x="36" y="36" width="440" height="440" rx="84" fill="#181c25" stroke="#f59e0b" stroke-width="14"/>
+  <polygon points="256,98 402,204 346,376 166,376 110,204" fill="rgba(56,189,248,0.25)" stroke="#38bdf8" stroke-width="14" stroke-linejoin="round"/>
+  <circle cx="256" cy="256" r="42" fill="#f59e0b"/>
+</svg>`;
+                triggerTextDownload('icon.svg', iconSvg, 'image/svg+xml');
+                showToast('icon.svg baixado!');
+            }
+        }
+
+        function exportBackupJSON() {
+            const payload = {
+                version: 3,
+                exportedAt: new Date().toISOString(),
+                theme: document.documentElement.getAttribute('data-theme') || 'dark',
+                readIds: [...readIdSet],
+                customBooks
+            };
+            triggerTextDownload('save_guia_estante_rpg.json', JSON.stringify(payload, null, 2), 'application/json');
+            showToast('Save Game (.json) exportado!');
+        }
+
+        function importBackupJSON(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                try {
+                    const data = JSON.parse(ev.target.result);
+                    if (Array.isArray(data.customBooks)) customBooks = data.customBooks;
+                    if (Array.isArray(data.readIds)) readIdSet = new Set(data.readIds);
+                    if (data.theme) applyTheme(data.theme);
+                    allBooks = [...DEFAULT_BOOKS, ...customBooks];
+                    saveStateToLocal();
+                    refreshAllViews();
+                    closeModal('backup-modal');
+                    showToast('Save Game importado com sucesso!');
+                } catch (err) {
+                    showToast('Arquivo .json inválido.', 'error');
+                }
+                e.target.value = '';
+            };
+            reader.readAsText(file);
+        }
+
+        function confirmRestoreDefaults() {
+            localStorage.removeItem(STORAGE_KEY_READ_IDS);
+            localStorage.removeItem(STORAGE_KEY_CUSTOM_BOOKS);
+            loadAllData();
+            refreshAllViews();
+            closeModal('backup-modal');
+            showToast('Progresso padrão restaurado!', 'info');
+        }
+
+        // Modais
+        function openModal(id) { const el = document.getElementById(id); el.classList.remove('hidden'); el.classList.add('flex'); document.body.style.overflow = 'hidden'; }
+        function closeModal(id) { const el = document.getElementById(id); el.classList.add('hidden'); el.classList.remove('flex'); document.body.style.overflow = ''; }
+        function closeModalOnBackdrop(e, id) { if (e.target.id === id) closeModal(id); }
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') ['book-modal', 'add-book-modal', 'backup-modal', 'pwa-modal'].forEach(closeModal); });
+
+        // Inicialização
+        window.addEventListener('DOMContentLoaded', () => {
+            loadAllData();
+            initDecisorListeners();
+            initCatalogListeners();
+            renderTrailsSelector();
+            renderDiagnosticButtons();
+            switchTab('rpg');
+        });
+    </script>
+</body>
+</html>
